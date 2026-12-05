@@ -1,0 +1,54 @@
+{
+  "support_contacts": [
+    { "id": "sc-gender", "office_name": "Gender & Safeguarding Directorate", "category": "harassment", "contact_method": "Admin Bldg Rm 212 - ext 4412" },
+    { "id": "sc-security", "office_name": "Campus Security Control", "category": "safety", "contact_method": "Main Gate Desk - ext 911 / +251-11-123-4567" },
+    { "id": "sc-counseling", "office_name": "Student Health & Counseling Clinic", "category": "mental_health", "contact_method": "Near Female Dorm Block B - ext 4400 - 24/7" }
+  ],
+  "content": [
+    {
+      "section": "FRESHMAN_HUB", "slug": "gpa-cgpa-guide",
+      "title": "How SGPA and CGPA are calculated",
+      "category": "academics", "audience": "FRESHMAN",
+      "body_rich": "<p>Multiply each credit by grade point (A=4.0, A-=3.75, B+=3.5, B=3.0, C=2.0). First-year standing requires SGPA >= 1.75.</p>",
+      "valid_from": "2026-09-01T00:00:00Z", "valid_to": "2027-06-30T00:00:00Z"
+    },
+    {
+      "section": "FRESHMAN_HUB", "slug": "add-drop-deadline",
+      "title": "Add/Drop deadline rules",
+      "category": "registration", "audience": "FRESHMAN",
+      "body_rich": "<p>Late drops require medical documentation or Academic Dean approval within 10 working days.</p>",
+      "valid_from": "2026-09-01T00:00:00Z", "valid_to": "2026-11-18T00:00:00Z"
+    },
+    {
+      "section": "FRESHMAN_HUB", "slug": "campus-safety-map",
+      "title": "Campus safety map and support offices",
+      "category": "safety", "audience": "ALL",
+      "body_rich": "<p>Well-lit Library to Science Cafeteria to Female Residence Gate 2 is patrolled after dusk. Gender Directorate: Admin Bldg Rm 212. Security: ext 911.</p>",
+      "valid_from": "2026-09-01T00:00:00Z", "valid_to": null
+    },
+    {
+      "section": "SUPPORT_GUIDE", "slug": "lecturer-private-favor",
+      "title": "A lecturer asked for a private favor linked to my grade",
+      "category": "harassment", "audience": "ALL",
+      "cta_target": "submit-safeguarding", "support_contact_id": "sc-gender",
+      "body_rich": "<ol><li>Do not attend alone or off-campus.</li><li>Save screenshots in Evidence Vault.</li><li>Submit a Confidential Safeguarding Report.</li></ol>",
+      "valid_from": "2026-09-01T00:00:00Z", "valid_to": null
+    },
+    {
+      "section": "SUPPORT_GUIDE", "slug": "missing-grade",
+      "title": "My posted grade is missing or lower than expected",
+      "category": "academic", "audience": "ALL",
+      "cta_target": "submit-academic",
+      "body_rich": "<ol><li>Gather receipts, lab sheets, midterm papers.</li><li>Submit Academic Review within 7 days.</li><li>Independent reviewer audits the score.</li></ol>",
+      "valid_from": "2026-09-01T00:00:00Z", "valid_to": null
+    },
+    {
+      "section": "SUPPORT_GUIDE", "slug": "unsafe-walk-dorm",
+      "title": "I feel unsafe walking back to my dorm",
+      "category": "safety", "audience": "ALL",
+      "cta_target": "submit-safeguarding", "support_contact_id": "sc-security",
+      "body_rich": "<ol><li>Use the well-lit Library to Gate-2 corridor.</li><li>Book counseling or request urgent callback.</li><li>Call Security ext 911.</li></ol>",
+      "valid_from": "2026-09-01T00:00:00Z", "valid_to": null
+    }
+  ]
+}
