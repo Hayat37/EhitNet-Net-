@@ -1,69 +1,104 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <section>
+      <p className="topbar-label">YOUR UNIVERSITY SUPPORT PLATFORM</p>
+      <h1 style={{ fontSize: "32px", marginBottom: "10px" }}>
+        Welcome to EhitNet 💜
+      </h1>
+      <p style={{ color: "#77717e", maxWidth: "650px", lineHeight: 1.7 }}>
+        A space where female students can access academic support, report
+        concerns confidentially, connect with one another, and find support
+        throughout university life.
+      </p>
+
+      <div
+        style={{
+          marginTop: "32px",
+          padding: "28px",
+          borderRadius: "16px",
+          background: "#f4eff7",
+          maxWidth: "750px",
+        }}
+      >
+        <h2 style={{ color: "#5b2c6f", marginTop: 0 }}>
+          One network. Different kinds of support.
+        </h2>
+        <p style={{ color: "#655d6b", lineHeight: 1.7 }}>
+          EhitNet brings academic protection, confidential safeguarding,
+          psychological support, and student community services together in
+          one platform.
+        </p>
+      </div>
+
+      <h2 style={{ fontSize: "19px", marginTop: "36px" }}>
+        Our core areas
+      </h2>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+          gap: "16px",
+          marginTop: "18px",
+        }}
+      >
+        {[
+          {
+            title: "Academic Protection",
+            description:
+              "Report missing grades, calculation errors, and request independent academic review.",
+            symbol: "📚",
+          },
+          {
+            title: "Student Safety",
+            description:
+              "Access a confidential pathway to report harassment, coercion, and other concerns.",
+            symbol: "🛡️",
+          },
+          {
+            title: "Psychological Support",
+            description:
+              "Find information and request support from university professionals.",
+            symbol: "💜",
+          },
+          {
+            title: "SisterLink Community",
+            description:
+              "Connect with mentors, fellow students, and freshman support resources.",
+            symbol: "🤝",
+          },
+        ].map((area) => (
+          <article
+            key={area.title}
+            style={{
+              background: "white",
+              border: "1px solid #ebe6ee",
+              borderRadius: "14px",
+              padding: "20px",
+            }}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <div style={{ fontSize: "25px" }}>{area.symbol}</div>
+            <h3 style={{ fontSize: "16px", marginBottom: "8px" }}>
+              {area.title}
+            </h3>
+            <p
+              style={{
+                color: "#77717e",
+                fontSize: "13px",
+                lineHeight: 1.7,
+                marginBottom: 0,
+              }}
+            >
+              {area.description}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <p style={{ color: "#99919f", fontSize: "12px", marginTop: "30px" }}>
+        Prototype notice: role selection is for demonstration only. It is not
+        real authentication or access control.
+      </p>
+    </section>
   );
 }

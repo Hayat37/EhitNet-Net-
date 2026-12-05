@@ -1,0 +1,162 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+
+const API = "http://localhost:5000/api/cases";
+
+export default function AcademicReviewPage() {
+  const [category, setCategory] = useState("Missing Grade");
+  const [course, setCourse] = useState("");
+  const [staff, setStaff] = useState("");
+  const [description, setDescription] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [createdCode, setCreatedCode] = useState<string | null>(null);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          track: "ACADEMIC",
+          category,
+          course_or_subject: course,
+          accused_staff: staff,
+          description,
+          is_anonymous: false,
+          student_id: 1,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || data.message || "Submission failed");
+      setCreatedCode(data.case?.tracking_code || data.tracking_code);
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (createdCode) {
+    return (
+      <div className="max-w-xl mx-auto bg-white border border-[#E6DFEC] rounded-xl p-8 text-center space-y-4">
+        <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center font-bold text-xl">
+          ✓
+        </div>
+        <h2 className="text-xl font-bold">Academic Review Request Submitted</h2>
+        <p className="text-sm text-slate-600">
+          Save your tracking code below. The Academic Affairs Office has <strong>7 days</strong> to respond before automatic escalation.
+        </p>
+        <div className="p-4 bg-[#F4EFF7] border border-[#DFD1E8] rounded-lg font-mono text-xl font-bold text-[#5B2C6F]">
+          {createdCode}
+        </div>
+        <div className="pt-2 flex justify-center gap-3">
+          <Link
+            href={`/student/track?code=${createdCode}`}
+            className="px-4 py-2 bg-[#5B2C6F] text-white rounded-lg text-sm font-medium"
+          >
+            Track Case Now
+          </Link>
+          <button
+            onClick={() => {
+              setCreatedCode(null);
+              setCourse("");
+              setStaff("");
+              setDescription("");
+            }}
+            className="px-4 py-2 border border-slate-300 rounded-lg text-sm"
+          >
+            Submit Another
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-2xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold">Submit Academic Review Request</h1>
+        <p className="text-sm text-slate-600 mt-1">
+          Formal grade disputes, missing assessment marks, and independent re-grade requests.
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="bg-white border border-[#E6DFEC] rounded-xl p-6 space-y-5">
+        {error && <div className="p-3 bg-rose-50 text-rose-700 text-sm rounded-lg border border-rose-200">{error}</div>}
+
+        <div>
+          <label className="block text-sm font-semibold mb-2">Issue Type</label>
+          <div className="grid sm:grid-cols-3 gap-2.5">
+            {["Missing Grade", "Calculation Error", "Independent Re-grade"].map((item) => (
+              <button
+                type="button"
+                key={item}
+                onClick={() => setCategory(item)}
+                className={`p-3 rounded-lg border text-left text-xs font-semibold transition ${
+                  category === item
+                    ? "bg-[#F4EFF7] border-[#5B2C6F] text-[#5B2C6F]"
+                    : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-semibold mb-1">Course Code & Title *</label>
+            <input
+              required
+              value={course}
+              onChange={(e) => setCourse(e.target.value)}
+              placeholder="e.g., INSY-402: Enterprise Systems"
+              className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-1">Instructor / Lecturer Name *</label>
+            <input
+              required
+              value={staff}
+              onChange={(e) => setStaff(e.target.value)}
+              placeholder="e.g., Ato Dawit Kebede"
+              className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-semibold mb-1">Details & Supporting Evidence *</label>
+          <textarea
+            required
+            rows={4}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Describe the missing assessment, exam date, or mark discrepancy..."
+            className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+          />
+        </div>
+
+        <div className="p-3 bg-[#F4EFF7] rounded-lg text-xs text-[#5B2C6F]">
+          <strong>SLA Guarantee:</strong> Assigned to Academic Affairs with a 7-day resolution deadline.
+        </div>
+
+        <button
+          disabled={loading}
+          type="submit"
+          className="w-full bg-[#5B2C6F] text-white font-medium py-2.5 rounded-lg text-sm hover:bg-[#4A225B] disabled:opacity-50"
+        >
+          {loading ? "Submitting Request..." : "Submit Academic Review Request"}
+        </button>
+      </form>
+    </div>
+  );
+}
