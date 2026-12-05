@@ -1,104 +1,152 @@
-export default function Home() {
-  return (
-    <section>
-      <p className="topbar-label">YOUR UNIVERSITY SUPPORT PLATFORM</p>
-      <h1 style={{ fontSize: "32px", marginBottom: "10px" }}>
-        Welcome to EhitNet 💜
-      </h1>
-      <p style={{ color: "#77717e", maxWidth: "650px", lineHeight: 1.7 }}>
-        A space where female students can access academic support, report
-        concerns confidentially, connect with one another, and find support
-        throughout university life.
-      </p>
+"use client";
 
-      <div
-        style={{
-          marginTop: "32px",
-          padding: "28px",
-          borderRadius: "16px",
-          background: "#f4eff7",
-          maxWidth: "750px",
-        }}
-      >
-        <h2 style={{ color: "#5b2c6f", marginTop: 0 }}>
-          One network. Different kinds of support.
-        </h2>
-        <p style={{ color: "#655d6b", lineHeight: 1.7 }}>
-          EhitNet brings academic protection, confidential safeguarding,
-          psychological support, and student community services together in
-          one platform.
+import React, { useState } from "react";
+import Link from "next/link";
+import { useRole } from "@/context/RoleContext";
+
+export default function HomePage() {
+  const { lang } = useRole();
+  const [triageAnswer, setTriageAnswer] = useState<"NONE" | "GRADE_ONLY" | "PRESSURE">("NONE");
+
+  return (
+    <div className="space-y-6">
+      {/* Calm Editorial Welcome Header */}
+      <div className="bg-white border border-[#EDE2E5] rounded-2xl p-7 shadow-[0_2px_12px_rgba(168,87,114,0.04)]">
+        <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#F7EBF0] text-[#8F4760] mb-3">
+          {lang === "AM"
+            ? "እህትNet • የዩኒቨርሲቲ ተማሪዎች ጥበቃ እና ድጋፍ"
+            : "EhitNet (እህትNet) • Safe Campus Support"}
+        </span>
+        <h1 className="text-2xl font-semibold tracking-tight text-[#35262C]">
+          {lang === "AM" ? "ዛሬ እንዴት ልንረዳዎት እንችላለን?" : "How can we support you today?"}
+        </h1>
+        <p className="text-sm text-[#6B535C] mt-1.5 leading-relaxed max-w-2xl">
+          {lang === "AM"
+            ? "ትክክለኛውን ክፍል ይምረጡ። የትምህርት ውጤት ቅሬታዎች እና ሚስጥራዊ የጥበቃ ሪፖርቶች በተለያዩ ኃላፊዎች ይታያሉ።"
+            : "Choose the support path that fits your situation. Academic grade reviews and confidential safeguarding reports are handled separately by dedicated university officers."}
         </p>
       </div>
 
-      <h2 style={{ fontSize: "19px", marginTop: "36px" }}>
-        Our core areas
-      </h2>
-
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
-          gap: "16px",
-          marginTop: "18px",
-        }}
-      >
-        {[
-          {
-            title: "Academic Protection",
-            description:
-              "Report missing grades, calculation errors, and request independent academic review.",
-            symbol: "📚",
-          },
-          {
-            title: "Student Safety",
-            description:
-              "Access a confidential pathway to report harassment, coercion, and other concerns.",
-            symbol: "🛡️",
-          },
-          {
-            title: "Psychological Support",
-            description:
-              "Find information and request support from university professionals.",
-            symbol: "💜",
-          },
-          {
-            title: "SisterLink Community",
-            description:
-              "Connect with mentors, fellow students, and freshman support resources.",
-            symbol: "🤝",
-          },
-        ].map((area) => (
-          <article
-            key={area.title}
-            style={{
-              background: "white",
-              border: "1px solid #ebe6ee",
-              borderRadius: "14px",
-              padding: "20px",
-            }}
-          >
-            <div style={{ fontSize: "25px" }}>{area.symbol}</div>
-            <h3 style={{ fontSize: "16px", marginBottom: "8px" }}>
-              {area.title}
-            </h3>
-            <p
-              style={{
-                color: "#77717e",
-                fontSize: "13px",
-                lineHeight: 1.7,
-                marginBottom: 0,
-              }}
-            >
-              {area.description}
+      {/* Gentle Guided Check */}
+      <div className="bg-[#F8F0F3] border border-[#EADCE0] rounded-2xl p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-semibold text-[#6E364A]">
+              {lang === "AM" ? "የትኛውን መምረጥ እንዳለብዎት እርግጠኛ አይደሉም?" : "Not sure which path to choose?"}
+            </h2>
+            <p className="text-xs text-[#6B535C] mt-0.5">
+              Did a lecturer or staff member link your grade to a personal favor, private meeting, or inappropriate request?
             </p>
-          </article>
-        ))}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setTriageAnswer("GRADE_ONLY")}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
+                triageAnswer === "GRADE_ONLY"
+                  ? "bg-[#A85772] !text-white border-[#A85772]"
+                  : "bg-white text-[#5E4750] border-[#E3D3D8] hover:bg-[#FDFBFC]"
+              }`}
+            >
+              No — Purely a grade issue
+            </button>
+            <button
+              onClick={() => setTriageAnswer("PRESSURE")}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
+                triageAnswer === "PRESSURE"
+                  ? "bg-[#6D4C57] !text-white border-[#6D4C57]"
+                  : "bg-white text-[#5E4750] border-[#E3D3D8] hover:bg-[#FDFBFC]"
+              }`}
+            >
+              Yes — Pressure or harassment
+            </button>
+          </div>
+        </div>
+
+        {triageAnswer === "GRADE_ONLY" && (
+          <div className="p-3.5 bg-white rounded-xl border border-[#EADCE0] flex items-center justify-between text-xs">
+            <span className="text-[#35262C]">
+              Recommended: <strong>Academic Review Track</strong> — reviewed by Academic Affairs within 7 days.
+            </span>
+            <Link href="/student/academic-review" className="font-semibold text-[#8F4760] hover:underline">
+              Continue →
+            </Link>
+          </div>
+        )}
+
+        {triageAnswer === "PRESSURE" && (
+          <div className="p-3.5 bg-white rounded-xl border border-[#EADCE0] flex items-center justify-between text-xs">
+            <span className="text-[#35262C]">
+              Recommended: <strong>Confidential Safeguarding Track</strong> — bypasses the lecturer & department completely.
+            </span>
+            <Link href="/student/safeguarding" className="font-semibold text-[#8F4760] hover:underline">
+              Open Safeguarding Form →
+            </Link>
+          </div>
+        )}
       </div>
 
-      <p style={{ color: "#99919f", fontSize: "12px", marginTop: "30px" }}>
-        Prototype notice: role selection is for demonstration only. It is not
-        real authentication or access control.
-      </p>
-    </section>
+      {/* Two Soft Cards */}
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="bg-white border border-[#EDE2E5] rounded-2xl p-6 flex flex-col justify-between shadow-[0_2px_12px_rgba(168,87,114,0.03)]">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F7EBF0] text-[#8F4760]">
+                Academic Review Track
+              </span>
+              <span className="text-xs text-[#8C707A]">7-Day SLA</span>
+            </div>
+            <h2 className="text-lg font-semibold text-[#35262C]">Grade Disputes & Re-Grade Requests</h2>
+            <p className="text-sm text-[#6B535C] mt-2 leading-relaxed">
+              Report missing exam or lab grades, calculation errors, or request an independent second-marker review with clear response deadlines.
+            </p>
+          </div>
+          <Link
+            href="/student/academic-review"
+            className="mt-6 inline-block text-center bg-[#A85772] !text-white text-sm font-medium py-2.5 px-4 rounded-xl hover:bg-[#914660] transition"
+          >
+            Start Academic Review Request
+          </Link>
+        </div>
+
+        <div className="bg-white border border-[#EDE2E5] rounded-2xl p-6 flex flex-col justify-between shadow-[0_2px_12px_rgba(168,87,114,0.03)]">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F6ECE6] text-[#855A44]">
+                Confidential Safeguarding Track
+              </span>
+              <span className="text-xs text-[#8C707A]">Restricted Access</span>
+            </div>
+            <h2 className="text-lg font-semibold text-[#35262C]">Harassment & Inappropriate Pressure</h2>
+            <p className="text-sm text-[#6B535C] mt-2 leading-relaxed">
+              Privately report inappropriate academic pressure, coercion, or campus harassment. Routed exclusively to trained Safeguarding Officers.
+            </p>
+          </div>
+          <Link
+            href="/student/safeguarding"
+            className="mt-6 inline-block text-center bg-[#6D4C57] !text-white text-sm font-medium py-2.5 px-4 rounded-xl hover:bg-[#593C46] transition"
+          >
+            Open Confidential Safeguarding Form
+          </Link>
+        </div>
+      </div>
+
+      {/* Bottom Case Tracker Bar */}
+      <div className="bg-white border border-[#EDE2E5] rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 className="font-semibold text-[#4A2C37] text-sm">Already have a Case Tracking Code?</h3>
+          <p className="text-xs text-[#6B535C] mt-0.5">
+            Check live review progress and SLA countdown (try{" "}
+            <code className="bg-[#F8F0F3] text-[#8F4760] px-1.5 py-0.5 rounded">EHT-2026-1042</code> or{" "}
+            <code className="bg-[#F8F0F3] text-[#8F4760] px-1.5 py-0.5 rounded">EHT-2026-9012</code>).
+          </p>
+        </div>
+        <Link
+          href="/student/track"
+          className="px-4 py-2 bg-[#F7EBF0] text-[#7D3B52] rounded-xl text-sm font-medium hover:bg-[#EED9E2] transition"
+        >
+          Track a Case
+        </Link>
+      </div>
+    </div>
   );
 }

@@ -1,31 +1,42 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { DEMO_CASES } from "@/data/demoData";
 
 const API = "http://localhost:5000/api/cases";
 
 export default function CaseTrackingPage() {
   const [code, setCode] = useState("EHT-2026-1042");
-  const [caseData, setCaseData] = useState<any>(null);
-  const [myCases, setMyCases] = useState<any[]>([]);
+  const [caseData, setCaseData] = useState<any>(DEMO_CASES[0]);
+  const [myCases, setMyCases] = useState<any[]>(
+    DEMO_CASES.filter((c) => c.student_id === 1 || c.student_id === 2)
+  );
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const lookupCase = async (targetCode: string) => {
-    if (!targetCode.trim()) return;
+    const clean = targetCode.trim().toUpperCase();
+    if (!clean) return;
     setLoading(true);
     setError("");
-    setCaseData(null);
     try {
-      const res = await fetch(`${API}/track/${encodeURIComponent(targetCode.trim())}`);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || data.message || "Case not found");
-      setCaseData(data.case || data);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+      const res = await fetch(`${API}/track/${encodeURIComponent(clean)}`);
+      if (res.ok) {
+        const data = await res.json();
+        setCaseData(data.case || data);
+        setLoading(false);
+        return;
+      }
+    } catch {}
+
+    const local = DEMO_CASES.find((c) => c.tracking_code === clean);
+    if (local) {
+      setCaseData(local);
+    } else {
+      setCaseData(null);
+      setError(`No case found matching "${clean}". Try EHT-2026-1042 or EHT-2026-9012.`);
     }
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -35,61 +46,89 @@ export default function CaseTrackingPage() {
     lookupCase(initial);
 
     fetch(`${API}/my/1`)
-      .then((r) => r.json())
-      .then((d) => setMyCases(d.cases || []))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.cases?.length) setMyCases(d.cases);
+      })
       .catch(() => {});
   }, []);
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Case Tracking & Status</h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Enter any Academic Review or Confidential Safeguarding code (try <code className="bg-slate-100 px-1.5 py-0.5 rounded">EHT-2026-1042</code> or <code className="bg-slate-100 px-1.5 py-0.5 rounded">EHT-2026-9012</code>).
+        <h1 className="text-2xl font-semibold text-[#35262C]">My Cases & Tracking</h1>
+        <p className="text-sm text-[#6B535C] mt-1">
+          Track any Academic Review or Confidential Safeguarding code in real time.
         </p>
       </div>
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          lookupCase(code);
-        }}
-        className="flex gap-3 max-w-lg"
-      >
-        <input
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          placeholder="EHT-2026-XXXX"
-          className="flex-1 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-mono uppercase bg-white"
-        />
-        <button
-          type="submit"
-          className="px-5 py-2.5 bg-[#5B2C6F] text-white rounded-lg text-sm font-medium hover:bg-[#4A225B]"
+      {/* Quick Sample Pills + Search */}
+      <div className="space-y-2.5">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            lookupCase(code);
+          }}
+          className="flex gap-3 max-w-lg"
         >
-          {loading ? "Checking..." : "Track Case"}
-        </button>
-      </form>
+          <input
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="EHT-2026-XXXX"
+            className="flex-1 border border-[#E3D3D8] rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase bg-white"
+          />
+          <button
+            type="submit"
+            className="px-5 py-2.5 bg-[#A85772] !text-white rounded-xl text-sm font-medium hover:bg-[#914660] transition"
+          >
+            {loading ? "Checking..." : "Track Case"}
+          </button>
+        </form>
 
-      {error && <div className="p-4 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-sm">{error}</div>}
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#8C707A]">
+          <span>Quick lookup:</span>
+          {["EHT-2026-1042", "EHT-2026-1104", "EHT-2026-1118", "EHT-2026-9012"].map((sample) => (
+            <button
+              key={sample}
+              type="button"
+              onClick={() => {
+                setCode(sample);
+                lookupCase(sample);
+              }}
+              className="px-2.5 py-1 rounded-full bg-white border border-[#EDE2E5] font-mono text-[#7D3B52] hover:bg-[#F7EBF0] transition"
+            >
+              {sample}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {error && (
+        <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl text-sm">
+          {error}
+        </div>
+      )}
 
       {caseData && (
-        <div className="bg-white border border-[#E6DFEC] rounded-xl p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6DFEC] pb-4">
+        <div className="bg-white border border-[#EDE2E5] rounded-2xl p-6 space-y-4 shadow-[0_2px_12px_rgba(168,87,114,0.03)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDE2E5] pb-4">
             <div>
-              <span className="font-mono text-sm font-bold text-[#5B2C6F]">{caseData.tracking_code}</span>
-              <h2 className="text-lg font-bold mt-0.5">{caseData.category}</h2>
+              <span className="font-mono text-sm font-semibold text-[#A85772]">
+                {caseData.tracking_code}
+              </span>
+              <h2 className="text-lg font-semibold mt-0.5">{caseData.category}</h2>
             </div>
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F4EFF7] text-[#5B2C6F]">
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F7EBF0] text-[#7D3B52]">
                 {caseData.track}
               </span>
               <span
-                className={`px-3 py-1 rounded-full text-xs font-bold ${
+                className={`px-3 py-1 rounded-full text-xs font-semibold ${
                   caseData.status === "RESOLVED"
-                    ? "bg-emerald-100 text-emerald-800"
+                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                     : caseData.status === "ESCALATED"
-                    ? "bg-rose-100 text-rose-800"
-                    : "bg-amber-100 text-amber-800"
+                    ? "bg-rose-50 text-rose-700 border border-rose-200"
+                    : "bg-amber-50 text-amber-800 border border-amber-200"
                 }`}
               >
                 {caseData.status}
@@ -99,51 +138,64 @@ export default function CaseTrackingPage() {
 
           <div className="grid sm:grid-cols-3 gap-4 text-sm">
             <div>
-              <p className="text-xs text-slate-500">Course / Subject</p>
-              <p className="font-medium">{caseData.course_or_subject || "—"}</p>
+              <p className="text-xs text-[#8C707A]">Course / Context</p>
+              <p className="font-medium mt-0.5">{caseData.course_or_subject || "—"}</p>
             </div>
             <div>
-              <p className="text-xs text-slate-500">Assigned Office / Officer</p>
-              <p className="font-medium">{caseData.assigned_officer_name || "Awaiting Assignment"}</p>
+              <p className="text-xs text-[#8C707A]">Assigned Office / Officer</p>
+              <p className="font-medium mt-0.5">
+                {caseData.assigned_officer_name || "Queued for Officer Assignment"}
+              </p>
             </div>
             <div>
-              <p className="text-xs text-slate-500">SLA Deadline</p>
-              <p className="font-medium">
-                {caseData.sla_deadline ? new Date(caseData.sla_deadline).toLocaleDateString() : "7 Days"}
+              <p className="text-xs text-[#8C707A]">SLA Target Date</p>
+              <p className="font-medium mt-0.5">
+                {caseData.sla_deadline
+                  ? new Date(caseData.sla_deadline).toLocaleDateString()
+                  : "7 Days from Submission"}
               </p>
             </div>
           </div>
 
-          <div className="p-4 bg-[#FAF9FB] rounded-lg border border-slate-200 text-sm text-slate-700">
+          <div className="p-4 bg-[#FAF6F7] rounded-xl border border-[#EDE2E5] text-sm text-[#35262C] leading-relaxed">
             {caseData.description}
           </div>
         </div>
       )}
 
-      {myCases.length > 0 && (
-        <div className="bg-white border border-[#E6DFEC] rounded-xl p-6">
-          <h3 className="font-bold text-sm mb-3">My Linked Cases</h3>
-          <div className="divide-y">
-            {myCases.map((c) => (
-              <div key={c.id} className="py-2.5 flex items-center justify-between text-sm">
-                <div>
-                  <span className="font-mono font-semibold text-[#5B2C6F] mr-2">{c.tracking_code}</span>
-                  <span>{c.category}</span>
-                </div>
+      {/* Linked Student History */}
+      <div className="bg-white border border-[#EDE2E5] rounded-2xl p-6">
+        <h3 className="font-semibold text-sm text-[#4A2C37] mb-3">
+          Recent Campus Submissions ({myCases.length})
+        </h3>
+        <div className="divide-y divide-[#EDE2E5]">
+          {myCases.map((c) => (
+            <div key={c.tracking_code} className="py-3 flex items-center justify-between text-sm">
+              <div>
+                <span className="font-mono font-semibold text-[#A85772] mr-2.5">
+                  {c.tracking_code}
+                </span>
+                <span className="font-medium">{c.category}</span>
+                <span className="text-xs text-[#8C707A] ml-2">• {c.course_or_subject}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#F8F0F3] text-[#6B535C]">
+                  {c.status}
+                </span>
                 <button
                   onClick={() => {
                     setCode(c.tracking_code);
                     lookupCase(c.tracking_code);
                   }}
-                  className="text-xs text-[#5B2C6F] font-semibold hover:underline"
+                  className="text-xs text-[#8F4760] font-semibold hover:underline"
                 >
                   Inspect →
                 </button>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }
