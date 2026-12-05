@@ -5,9 +5,12 @@ require("dotenv").config();
 
 const app = express();
 
+const casesRoutes = require("./routes/cases.routes");
+
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use("/api/cases", casesRoutes);
 
 // Test route
 app.get("/", (req, res) => {
