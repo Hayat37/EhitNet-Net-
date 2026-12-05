@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useRole, DemoRole } from "@/context/RoleContext";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
-  const { role, setRole, userName } = useRole();
+  const { role, setRole, lang, setLang, userName } = useRole();
   const pathname = usePathname();
   const router = useRouter();
   const [quickExit, setQuickExit] = useState(false);
@@ -21,23 +21,23 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const handleRoleSwitch = (newRole: DemoRole) => {
     setRole(newRole);
-    if (newRole === "STUDENT") router.push("/student/academic-review");
+    if (newRole === "STUDENT") router.push("/");
     if (newRole === "ACADEMIC_ADMIN") router.push("/admin");
     if (newRole === "SAFEGUARDING_OFFICER") router.push("/admin/safeguarding");
   };
 
   if (quickExit) {
     return (
-      <div className="min-h-screen bg-slate-50 text-slate-800 p-8 font-sans">
-        <div className="max-w-4xl mx-auto bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
-          <div className="flex justify-between items-center border-b pb-4 mb-6">
+      <div className="min-h-screen bg-stone-50 text-stone-800 p-8 font-sans">
+        <div className="max-w-4xl mx-auto bg-white border border-stone-200 rounded-xl p-6">
+          <div className="flex justify-between items-center border-b border-stone-200 pb-4 mb-6">
             <div>
-              <h1 className="text-xl font-bold text-slate-900">University Digital Library & OPAC</h1>
-              <p className="text-sm text-slate-500">Academic Journals, Course Reserves & Research Database</p>
+              <h1 className="text-xl font-semibold text-stone-900">University Digital Library & OPAC</h1>
+              <p className="text-sm text-stone-500">Academic Journals, Course Reserves & Research Database</p>
             </div>
             <button
               onClick={() => setQuickExit(false)}
-              className="text-xs text-slate-400 hover:text-slate-600 border border-slate-200 px-3 py-1.5 rounded"
+              className="text-xs text-stone-500 hover:text-stone-700 border border-stone-200 px-3 py-1.5 rounded-lg"
             >
               Return to Portal
             </button>
@@ -45,16 +45,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <input
             type="text"
             placeholder="Search textbooks, IEEE papers, past exam archives..."
-            className="w-full border border-slate-300 rounded-md px-4 py-2.5 text-sm mb-6"
+            className="w-full border border-stone-300 rounded-lg px-4 py-2.5 text-sm mb-6"
           />
           <div className="grid md:grid-cols-2 gap-4 text-sm">
-            <div className="p-4 border rounded bg-slate-50">
-              <p className="font-semibold">Introduction to Database Systems (4th Ed.)</p>
-              <p className="text-slate-500 text-xs mt-1">Available • Main Library Reserve Shelf B4</p>
+            <div className="p-4 border border-stone-200 rounded-lg bg-stone-50">
+              <p className="font-medium">Introduction to Database Systems (4th Ed.)</p>
+              <p className="text-stone-500 text-xs mt-1">Available • Main Library Reserve Shelf B4</p>
             </div>
-            <div className="p-4 border rounded bg-slate-50">
-              <p className="font-semibold">Discrete Mathematics and Its Applications</p>
-              <p className="text-slate-500 text-xs mt-1">Available • Science Library Digital Copy</p>
+            <div className="p-4 border border-stone-200 rounded-lg bg-stone-50">
+              <p className="font-medium">Discrete Mathematics and Its Applications</p>
+              <p className="text-stone-500 text-xs mt-1">Available • Science Library Digital Copy</p>
             </div>
           </div>
         </div>
@@ -63,41 +63,50 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   const studentNav = [
-    { href: "/student/academic-review", label: "Academic Review Request" },
-    { href: "/student/safeguarding", label: "Confidential Safeguarding" },
-    { href: "/student/track", label: "My Cases & Tracking" },
+    { href: "/", label: lang === "AM" ? "መነሻ እና መመሪያ" : "Support Hub & Triage" },
+    { href: "/student/academic-review", label: lang === "AM" ? "የውጤት ማጣሪያ ጥያቄ" : "Academic Review Request" },
+    { href: "/student/safeguarding", label: lang === "AM" ? "ሚስጥራዊ ጥበቃ ሪፖርት" : "Confidential Safeguarding" },
+    { href: "/student/track", label: lang === "AM" ? "የጉዳይ ክትትል" : "My Cases & Tracking" },
   ];
 
   const adminNav = [
-    { href: "/admin", label: "Admin Overview & Audit" },
-    { href: "/admin/academic", label: "Academic Cases" },
-    { href: "/admin/safeguarding", label: "Safeguarding Cases" },
+    { href: "/admin", label: lang === "AM" ? "አጠቃላይ እይታ እና ኦዲት" : "Admin Overview & Audit" },
+    { href: "/admin/academic", label: lang === "AM" ? "የትምህርት ጉዳዮች" : "Academic Cases" },
+    { href: "/admin/safeguarding", label: lang === "AM" ? "ሚስጥራዊ የጥበቃ ጉዳዮች" : "Safeguarding Cases" },
   ];
 
   const navItems = role === "STUDENT" ? studentNav : adminNav;
 
   return (
-    <div className="min-h-screen flex bg-[#FAF9FB] text-[#1E1B24]">
-      {/* Sidebar */}
-      <aside className="w-64 bg-white border-r border-[#E6DFEC] flex flex-col justify-between shrink-0">
+    <div className="min-h-screen flex bg-[#FAF6F7] text-[#35262C]">
+      {/* Soft Dusty-Rose Sidebar */}
+      <aside className="w-64 bg-[#FDFBFC] border-r border-[#EDE2E5] flex flex-col justify-between shrink-0">
         <div>
-          <div className="p-6 border-b border-[#E6DFEC]">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-[#5B2C6F] text-white flex items-center justify-center font-bold text-lg">
+          <div className="p-6 border-b border-[#EDE2E5]">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-[#F3DFE5] text-[#8F4760] border border-[#E5C6D0] flex items-center justify-center font-semibold text-base">
                 እ
               </div>
               <div>
-                <div className="font-bold text-lg tracking-tight text-[#5B2C6F]">
-                  EhitNet <span className="text-xs font-normal text-slate-500">እህትNet</span>
+                <div className="font-semibold text-base tracking-tight text-[#4A2C37]">
+                  EhitNet <span className="text-xs font-normal text-[#9D6377]">እህትNet</span>
                 </div>
-                <p className="text-[11px] text-slate-500">Academic & Safeguarding Portal</p>
+                <p className="text-[11px] text-[#8C707A]">
+                  {lang === "AM" ? "የሴት ተማሪዎች ጥበቃ መድረክ" : "Sisterhood & Student Support"}
+                </p>
               </div>
             </Link>
           </div>
 
           <div className="p-4">
-            <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
-              {role === "STUDENT" ? "Student Protection" : "Directorate Workspace"}
+            <p className="px-3 text-[11px] font-medium uppercase tracking-wider text-[#A48993] mb-2">
+              {role === "STUDENT"
+                ? lang === "AM"
+                  ? "የተማሪ አገልግሎቶች"
+                  : "Student Sanctuary"
+                : lang === "AM"
+                ? "የአስተዳደር ክፍል"
+                : "Directorate Workspace"}
             </p>
             <nav className="space-y-1">
               {navItems.map((item) => {
@@ -106,10 +115,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                    className={`block px-3.5 py-2.5 rounded-xl text-sm transition ${
                       active
-                        ? "bg-[#F4EFF7] text-[#5B2C6F] font-semibold border border-[#DFD1E8]"
-                        : "text-slate-600 hover:bg-slate-50"
+                        ? "bg-[#F5E6EB] text-[#7D3B52] font-medium"
+                        : "text-[#6B535C] hover:bg-[#F8EFF2]"
                     }`}
                   >
                     {item.label}
@@ -120,27 +129,29 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <div className="p-4 pb-14 border-t border-[#E6DFEC] bg-[#F4EFF7]/50">
-          <p className="text-xs font-semibold text-[#5B2C6F]">Signed in as</p>
-          <p className="text-xs text-slate-600 mt-0.5 truncate">{userName}</p>
+        <div className="p-4 pb-16 border-t border-[#EDE2E5] bg-[#F8F1F3]">
+          <p className="text-[11px] font-medium text-[#8F4760]">
+            {lang === "AM" ? "የገቡት በ" : "Signed in as"}
+          </p>
+          <p className="text-xs text-[#5E4750] mt-0.5 truncate">{userName}</p>
         </div>
       </aside>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="h-16 bg-white border-b border-[#E6DFEC] px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500">Demo Role:</span>
-            <div className="inline-flex rounded-lg bg-[#F4EFF7] p-1 border border-[#E6DFEC]">
+        <header className="h-16 bg-[#FDFBFC]/90 backdrop-blur-xs border-b border-[#EDE2E5] px-6 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <span className="text-xs text-[#8C707A]">View as:</span>
+            <div className="inline-flex rounded-full bg-[#F5ECEF] p-1 border border-[#EADCE0]">
               {(["STUDENT", "ACADEMIC_ADMIN", "SAFEGUARDING_OFFICER"] as DemoRole[]).map((r) => (
                 <button
                   key={r}
                   onClick={() => handleRoleSwitch(r)}
-                  className={`px-3 py-1 rounded-md text-xs font-medium transition ${
+                  className={`px-3.5 py-1 rounded-full text-xs font-medium transition ${
                     role === r
-                      ? "bg-[#5B2C6F] text-white shadow-xs"
-                      : "text-slate-600 hover:text-[#5B2C6F]"
+                      ? "bg-[#A85772] !text-white"
+                      : "text-[#6B535C] hover:text-[#4A2C37]"
                   }`}
                 >
                   {r === "STUDENT"
@@ -153,16 +164,37 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <button
-            onClick={() => setQuickExit(true)}
-            title="Press ESC anytime to hide screen"
-            className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100 transition"
-          >
-            Quick Exit (ESC)
-          </button>
+          <div className="flex items-center gap-2.5">
+            <div className="inline-flex rounded-full bg-[#F5ECEF] p-0.5 border border-[#EADCE0]">
+              <button
+                onClick={() => setLang("EN")}
+                className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${
+                  lang === "EN" ? "bg-white text-[#7D3B52] shadow-2xs" : "text-[#8C707A]"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => setLang("AM")}
+                className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${
+                  lang === "AM" ? "bg-white text-[#7D3B52] shadow-2xs" : "text-[#8C707A]"
+                }`}
+              >
+                አማ
+              </button>
+            </div>
+
+            <button
+              onClick={() => setQuickExit(true)}
+              title="Press ESC anytime to hide screen"
+              className="px-3.5 py-1.5 rounded-full bg-[#F9EAEF] text-[#9E4763] border border-[#EBCAD5] text-xs font-medium hover:bg-[#F3DCE4] transition"
+            >
+              {lang === "AM" ? "በፍጥነት ውጣ (ESC)" : "Quick Exit (ESC)"}
+            </button>
+          </div>
         </header>
 
-        <main className="flex-1 p-6 md:p-8 max-w-6xl w-full mx-auto">{children}</main>
+        <main className="flex-1 p-6 md:p-10 max-w-5xl w-full mx-auto">{children}</main>
       </div>
     </div>
   );

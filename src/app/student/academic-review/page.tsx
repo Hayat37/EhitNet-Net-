@@ -44,21 +44,21 @@ export default function AcademicReviewPage() {
 
   if (createdCode) {
     return (
-      <div className="max-w-xl mx-auto bg-white border border-[#E6DFEC] rounded-xl p-8 text-center space-y-4">
-        <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center font-bold text-xl">
+      <div className="max-w-xl mx-auto bg-white border border-[#EDE2E5] rounded-xl p-8 text-center space-y-4">
+        <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center font-semibold text-xl">
           ✓
         </div>
-        <h2 className="text-xl font-bold">Academic Review Request Submitted</h2>
+        <h2 className="text-xl font-semibold">Academic Review Request Submitted</h2>
         <p className="text-sm text-slate-600">
           Save your tracking code below. The Academic Affairs Office has <strong>7 days</strong> to respond before automatic escalation.
         </p>
-        <div className="p-4 bg-[#F4EFF7] border border-[#DFD1E8] rounded-lg font-mono text-xl font-bold text-[#5B2C6F]">
+        <div className="p-4 bg-[#F7EBF0] border border-[#E3C9D2] rounded-lg font-mono text-xl font-semibold text-[#A85772]">
           {createdCode}
         </div>
         <div className="pt-2 flex justify-center gap-3">
           <Link
             href={`/student/track?code=${createdCode}`}
-            className="px-4 py-2 bg-[#5B2C6F] text-white rounded-lg text-sm font-medium"
+            className="px-4 py-2 bg-[#A85772] !text-white rounded-lg text-sm font-medium"
           >
             Track Case Now
           </Link>
@@ -81,13 +81,13 @@ export default function AcademicReviewPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Submit Academic Review Request</h1>
+        <h1 className="text-2xl font-semibold">Submit Academic Review Request</h1>
         <p className="text-sm text-slate-600 mt-1">
           Formal grade disputes, missing assessment marks, and independent re-grade requests.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white border border-[#E6DFEC] rounded-xl p-6 space-y-5">
+      <form onSubmit={handleSubmit} className="bg-white border border-[#EDE2E5] rounded-xl p-6 space-y-5">
         {error && <div className="p-3 bg-rose-50 text-rose-700 text-sm rounded-lg border border-rose-200">{error}</div>}
 
         <div>
@@ -100,7 +100,7 @@ export default function AcademicReviewPage() {
                 onClick={() => setCategory(item)}
                 className={`p-3 rounded-lg border text-left text-xs font-semibold transition ${
                   category === item
-                    ? "bg-[#F4EFF7] border-[#5B2C6F] text-[#5B2C6F]"
+                    ? "bg-[#F7EBF0] border-[#A85772] text-[#A85772]"
                     : "border-slate-200 text-slate-600 hover:bg-slate-50"
                 }`}
               >
@@ -145,14 +145,14 @@ export default function AcademicReviewPage() {
           />
         </div>
 
-        <div className="p-3 bg-[#F4EFF7] rounded-lg text-xs text-[#5B2C6F]">
+        <div className="p-3 bg-[#F7EBF0] rounded-lg text-xs text-[#A85772]">
           <strong>SLA Guarantee:</strong> Assigned to Academic Affairs with a 7-day resolution deadline.
         </div>
 
         <button
           disabled={loading}
           type="submit"
-          className="w-full bg-[#5B2C6F] text-white font-medium py-2.5 rounded-lg text-sm hover:bg-[#4A225B] disabled:opacity-50"
+          className="w-full bg-[#A85772] !text-white font-medium py-2.5 rounded-lg text-sm hover:bg-[#7D3B52] disabled:opacity-50"
         >
           {loading ? "Submitting Request..." : "Submit Academic Review Request"}
         </button>

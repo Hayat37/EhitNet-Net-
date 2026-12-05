@@ -45,20 +45,20 @@ export default function SafeguardingReportPage() {
 
   if (createdCode) {
     return (
-      <div className="max-w-xl mx-auto bg-white border border-[#E6DFEC] rounded-xl p-8 text-center space-y-4">
-        <div className="w-12 h-12 rounded-full bg-purple-100 text-[#5B2C6F] mx-auto flex items-center justify-center font-bold text-xl">
+      <div className="max-w-xl mx-auto bg-white border border-[#EDE2E5] rounded-xl p-8 text-center space-y-4">
+        <div className="w-12 h-12 rounded-full bg-[#F7EBF0] text-[#A85772] mx-auto flex items-center justify-center font-semibold text-xl">
           🔒
         </div>
-        <h2 className="text-xl font-bold">Confidential Report Logged</h2>
+        <h2 className="text-xl font-semibold">Confidential Report Logged</h2>
         <p className="text-sm text-slate-600">
           Your report is restricted strictly to authorized <strong>Safeguarding Officers</strong>. Use this code to check updates without revealing your identity:
         </p>
-        <div className="p-4 bg-[#F4EFF7] border border-[#DFD1E8] rounded-lg font-mono text-xl font-bold text-[#5B2C6F]">
+        <div className="p-4 bg-[#F7EBF0] border border-[#E3C9D2] rounded-lg font-mono text-xl font-semibold text-[#A85772]">
           {createdCode}
         </div>
         <Link
           href={`/student/track?code=${createdCode}`}
-          className="inline-block px-5 py-2.5 bg-[#5B2C6F] text-white rounded-lg text-sm font-medium"
+          className="inline-block px-5 py-2.5 bg-[#A85772] !text-white rounded-lg text-sm font-medium"
         >
           Open Case Tracker
         </Link>
@@ -69,7 +69,7 @@ export default function SafeguardingReportPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Confidential Safeguarding Report</h1>
+        <h1 className="text-2xl font-semibold">Confidential Safeguarding Report</h1>
         <p className="text-sm text-slate-600 mt-1">
           Protected reporting for harassment, coercion, or inappropriate requests.
         </p>
@@ -77,7 +77,7 @@ export default function SafeguardingReportPage() {
 
       {/* Honest Privacy Boundary Notice */}
       <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-950 space-y-1">
-        <p className="font-bold">Privacy & Conflict-of-Interest Protection</p>
+        <p className="font-semibold">Privacy & Conflict-of-Interest Protection</p>
         <p>
           • Reports are routed <strong>only</strong> to certified Gender & Safeguarding Officers—never to the accused person or their department head.
         </p>
@@ -86,7 +86,7 @@ export default function SafeguardingReportPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white border border-[#E6DFEC] rounded-xl p-6 space-y-5">
+      <form onSubmit={handleSubmit} className="bg-white border border-[#EDE2E5] rounded-xl p-6 space-y-5">
         {error && <div className="p-3 bg-rose-50 text-rose-700 text-sm rounded-lg">{error}</div>}
 
         <div>
@@ -136,14 +136,14 @@ export default function SafeguardingReportPage() {
           />
         </div>
 
-        <label className="flex items-center gap-2.5 p-3 rounded-lg bg-[#F4EFF7] cursor-pointer">
+        <label className="flex items-center gap-2.5 p-3 rounded-lg bg-[#F7EBF0] cursor-pointer">
           <input
             type="checkbox"
             checked={isAnonymous}
             onChange={(e) => setIsAnonymous(e.target.checked)}
-            className="accent-[#5B2C6F]"
+            className="accent-[#A85772]"
           />
-          <span className="text-xs font-medium text-[#1E1B24]">
+          <span className="text-xs font-medium text-[#35262C]">
             Hide my student identity (track via confidential code only)
           </span>
         </label>
@@ -151,7 +151,7 @@ export default function SafeguardingReportPage() {
         <button
           disabled={loading}
           type="submit"
-          className="w-full bg-[#1E1B24] text-white font-medium py-2.5 rounded-lg text-sm hover:bg-slate-800 disabled:opacity-50"
+          className="w-full bg-[#6D4C57] !text-white font-medium py-2.5 rounded-lg text-sm hover:bg-slate-800 disabled:opacity-50"
         >
           {loading ? "Encrypting & Submitting..." : "Submit Confidential Safeguarding Report"}
         </button>
