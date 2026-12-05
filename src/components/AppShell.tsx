@@ -212,6 +212,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="p-4 space-y-2.5">
+          {role === "PSYCHIATRIST" && (
+            <div className="rounded-2xl bg-[#F9EAEF] border border-[#EBCAD5] p-3.5">
+              <span className="text-sm text-[#A85772] block mb-1">♡</span>
+              <p className="text-xs font-semibold text-[#4A2C37]">A safe space matters.</p>
+              <p className="text-[11px] text-[#7D5A66] mt-0.5 leading-relaxed">
+                Every conversation deserves care, respect, and confidentiality.
+              </p>
+            </div>
+          )}
           <div className="rounded-2xl bg-[#FAF4F6] border border-[#EADCE0] p-3.5 flex items-center gap-3">
             <div className="relative shrink-0">
               <div className="w-9 h-9 rounded-full bg-[#EED8E0] text-[#7D3B52] flex items-center justify-center text-xs font-semibold">
