@@ -111,6 +111,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const studentNav = [
     { href: "/", label: lang === "AM" ? "መነሻ እና መመሪያ" : "Support Hub & Triage" },
+    { href: "/student/sisterlink", label: lang === "AM" ? "SisterLink • የልምድ ልውውጥ" : "SisterLink Mentorship" },
+    { href: "/student/freshman-hub", label: lang === "AM" ? "የአዲስ ገቢ ተማሪዎች መመሪያ" : "Freshman Hub" },
+    { href: "/student/support-guide", label: lang === "AM" ? "የደህንነት እና ድጋፍ መመሪያ" : "Student Support Guide" },
     { href: "/student/academic-review", label: lang === "AM" ? "የውጤት ማጣሪያ ጥያቄ" : "Academic Review Request" },
     { href: "/student/safeguarding", label: lang === "AM" ? "ሚስጥራዊ ጥበቃ ሪፖርት" : "Confidential Safeguarding" },
     { href: "/student/track", label: lang === "AM" ? "የጉዳይ ክትትል" : "My Cases & Tracking" },
