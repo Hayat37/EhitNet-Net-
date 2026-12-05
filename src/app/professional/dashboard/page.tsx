@@ -1,7 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useRole } from "@/context/RoleContext";
 import EhitNetLogo from "@/components/EhitNetLogo";
 import BackendStatus from "./backend-status";
 import "./dashboard.css";
@@ -98,7 +101,54 @@ const requests = [
   },
 ];
 
-export default function PsychologicalSupportDashboard() {
+export default function ProfessionalDashboardPage() {
+  const { currentUser, userName, logoutUser } = useRole();
+  const router = useRouter();
+  const [quickExit, setQuickExit] = useState(false);
+
+  const displayName = currentUser?.full_name || "Dr. Hana Bekele";
+  const displayTitle = currentUser?.specialty_or_title || "Counseling & Psychiatry";
+  const displayId = currentUser?.student_or_staff_id || "MED-PSY-209";
+  const initials = displayName
+    .replace("Dr. ", "")
+    .split(" ")
+    .slice(0, 2)
+    .map((n) => n[0])
+    .join("") || "HB";
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setQuickExit(true);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  if (quickExit) {
+    return (
+      <div className="min-h-screen bg-stone-50 text-stone-800 p-8 font-sans">
+        <div className="max-w-4xl mx-auto bg-white border border-stone-200 rounded-xl p-6">
+          <div className="flex justify-between items-center border-b border-stone-200 pb-4 mb-6">
+            <div>
+              <h1 className="text-xl font-semibold text-stone-900">University Digital Library & OPAC</h1>
+              <p className="text-sm text-stone-500">Academic Journals, Course Reserves & Research Database</p>
+            </div>
+            <button
+              onClick={() => setQuickExit(false)}
+              className="text-xs text-stone-500 hover:text-stone-700 border border-stone-200 px-3 py-1.5 rounded-lg"
+            >
+              Return to Portal
+            </button>
+          </div>
+          <input
+            type="text"
+            placeholder="Search textbooks, IEEE papers, past exam archives..."
+            className="w-full border border-stone-300 rounded-lg px-4 py-2.5 text-sm"
+          />
+        </div>
+      </div>
+    );
+  }
   return (
     <main className="psychological-dashboard" id="overview">
       <aside className="sidebar">

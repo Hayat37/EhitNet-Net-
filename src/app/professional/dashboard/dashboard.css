@@ -596,3 +596,6 @@
 
 }
 
+
+.psychological-dashboard .all-requests { background: #A85772 !important; color: #FFFFFF !important; }
+.psychological-dashboard .all-requests:hover { background: #914660 !important; }
