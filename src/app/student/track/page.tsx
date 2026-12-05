@@ -2,10 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import { DEMO_CASES } from "@/data/demoData";
+import { useRole } from "@/context/RoleContext";
 
 const API = "http://localhost:5000/api/cases";
 
 export default function CaseTrackingPage() {
+  const { lang } = useRole();
   const [code, setCode] = useState("EHT-2026-1042");
   const [caseData, setCaseData] = useState<any>(DEMO_CASES[0]);
   const [myCases, setMyCases] = useState<any[]>(
@@ -19,22 +21,40 @@ export default function CaseTrackingPage() {
     if (!clean) return;
     setLoading(true);
     setError("");
+
+    const local = DEMO_CASES.find((c) => c.tracking_code === clean);
+
     try {
       const res = await fetch(`${API}/track/${encodeURIComponent(clean)}`);
       if (res.ok) {
         const data = await res.json();
-        setCaseData(data.case || data);
+        const raw = data.case || data;
+        // Merge with local fallback if API hides sensitive description/details
+        setCaseData({
+          ...(local || {}),
+          ...raw,
+          tracking_code: raw.tracking_code || clean,
+          category: raw.category || local?.category || "Academic / Safeguarding Case",
+          track: raw.track || local?.track || "ACADEMIC",
+          description:
+            raw.description ||
+            local?.description ||
+            "Case details are encrypted and under review by the assigned university office.",
+        });
         setLoading(false);
         return;
       }
     } catch {}
 
-    const local = DEMO_CASES.find((c) => c.tracking_code === clean);
     if (local) {
       setCaseData(local);
     } else {
       setCaseData(null);
-      setError(`No case found matching "${clean}". Try EHT-2026-1042 or EHT-2026-9012.`);
+      setError(
+        lang === "AM"
+          ? `በዚህ ኮድ "${clean}" የተመዘገበ ጉዳይ አልተገኘም።`
+          : `No case found matching "${clean}". Try EHT-2026-1042 or EHT-2026-9012.`
+      );
     }
     setLoading(false);
   };
@@ -56,9 +76,13 @@ export default function CaseTrackingPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-[#35262C]">My Cases & Tracking</h1>
+        <h1 className="text-2xl font-semibold text-[#35262C]">
+          {lang === "AM" ? "የጉዳይ ክትትል እና ሁኔታ" : "My Cases & Tracking"}
+        </h1>
         <p className="text-sm text-[#6B535C] mt-1">
-          Track any Academic Review or Confidential Safeguarding code in real time.
+          {lang === "AM"
+            ? "የትምህርት ውጤት ወይም ሚስጥራዊ የጥበቃ ሪፖርትዎን በመከታተያ ኮድ ይፈትሹ።"
+            : "Track any Academic Review or Confidential Safeguarding code in real time."}
         </p>
       </div>
 
@@ -81,12 +105,18 @@ export default function CaseTrackingPage() {
             type="submit"
             className="px-5 py-2.5 bg-[#A85772] !text-white rounded-xl text-sm font-medium hover:bg-[#914660] transition"
           >
-            {loading ? "Checking..." : "Track Case"}
+            {loading
+              ? lang === "AM"
+                ? "በመፈለግ ላይ..."
+                : "Checking..."
+              : lang === "AM"
+              ? "ጉዳዩን ፈልግ"
+              : "Track Case"}
           </button>
         </form>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#8C707A]">
-          <span>Quick lookup:</span>
+          <span>{lang === "AM" ? "ፈጣን መፈለጊያ፡" : "Quick lookup:"}</span>
           {["EHT-2026-1042", "EHT-2026-1104", "EHT-2026-1118", "EHT-2026-9012"].map((sample) => (
             <button
               key={sample}
@@ -138,17 +168,24 @@ export default function CaseTrackingPage() {
 
           <div className="grid sm:grid-cols-3 gap-4 text-sm">
             <div>
-              <p className="text-xs text-[#8C707A]">Course / Context</p>
+              <p className="text-xs text-[#8C707A]">
+                {lang === "AM" ? "ኮርስ / ሁኔታ" : "Course / Context"}
+              </p>
               <p className="font-medium mt-0.5">{caseData.course_or_subject || "—"}</p>
             </div>
             <div>
-              <p className="text-xs text-[#8C707A]">Assigned Office / Officer</p>
+              <p className="text-xs text-[#8C707A]">
+                {lang === "AM" ? "የተመደበ ኃላፊ" : "Assigned Office / Officer"}
+              </p>
               <p className="font-medium mt-0.5">
-                {caseData.assigned_officer_name || "Queued for Officer Assignment"}
+                {caseData.assigned_officer_name ||
+                  (lang === "AM" ? "ኃላፊ እየተመደበ ነው" : "Queued for Officer Assignment")}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#8C707A]">SLA Target Date</p>
+              <p className="text-xs text-[#8C707A]">
+                {lang === "AM" ? "የምላሽ ጊዜ ገደብ" : "SLA Target Date"}
+              </p>
               <p className="font-medium mt-0.5">
                 {caseData.sla_deadline
                   ? new Date(caseData.sla_deadline).toLocaleDateString()
@@ -166,7 +203,9 @@ export default function CaseTrackingPage() {
       {/* Linked Student History */}
       <div className="bg-white border border-[#EDE2E5] rounded-2xl p-6">
         <h3 className="font-semibold text-sm text-[#4A2C37] mb-3">
-          Recent Campus Submissions ({myCases.length})
+          {lang === "AM"
+            ? `የቅርብ ጊዜ ጉዳዮች (${myCases.length})`
+            : `Recent Campus Submissions (${myCases.length})`}
         </h3>
         <div className="divide-y divide-[#EDE2E5]">
           {myCases.map((c) => (
@@ -189,7 +228,7 @@ export default function CaseTrackingPage() {
                   }}
                   className="text-xs text-[#8F4760] font-semibold hover:underline"
                 >
-                  Inspect →
+                  {lang === "AM" ? "ዝርዝር እይ →" : "Inspect →"}
                 </button>
               </div>
             </div>

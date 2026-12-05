@@ -4,12 +4,45 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useRole, DemoRole } from "@/context/RoleContext";
+import EhitNetLogo from "@/components/EhitNetLogo";
+
+function isRouteAuthorized(pathname: string, role: DemoRole): boolean {
+  if (pathname === "/login") return true;
+
+  // Student-only routes
+  if (pathname === "/" || pathname.startsWith("/student")) {
+    return role === "STUDENT";
+  }
+
+  // Confidential Safeguarding & Psychiatrist Wellness route
+  if (pathname.startsWith("/admin/safeguarding")) {
+    return role === "SAFEGUARDING_OFFICER" || role === "PSYCHIATRIST";
+  }
+
+  // Academic grade dispute queue
+  if (pathname.startsWith("/admin/academic")) {
+    return role === "ACADEMIC_ADMIN";
+  }
+
+  // Directorate overview (/admin)
+  if (pathname === "/admin" || pathname.startsWith("/admin")) {
+    return (
+      role === "ACADEMIC_ADMIN" ||
+      role === "SAFEGUARDING_OFFICER" ||
+      role === "PSYCHIATRIST"
+    );
+  }
+
+  return true;
+}
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
-  const { role, setRole, lang, setLang, userName } = useRole();
+  const { role, lang, setLang, userName, currentUser, logoutUser } = useRole();
   const pathname = usePathname();
   const router = useRouter();
   const [quickExit, setQuickExit] = useState(false);
+
+  const authorized = isRouteAuthorized(pathname, role);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -19,12 +52,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const handleRoleSwitch = (newRole: DemoRole) => {
-    setRole(newRole);
-    if (newRole === "STUDENT") router.push("/");
-    if (newRole === "ACADEMIC_ADMIN") router.push("/admin");
-    if (newRole === "SAFEGUARDING_OFFICER") router.push("/admin/safeguarding");
-  };
+  // Redirect unauthorized route access cleanly to /login
+  useEffect(() => {
+    if (!authorized) {
+      router.replace("/login?unauthorized=1");
+    }
+  }, [authorized, router]);
 
   if (quickExit) {
     return (
@@ -62,20 +95,60 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     );
   }
 
+  // Render /login cleanly without the inner workspace sidebar
+  if (pathname === "/login") {
+    return <div className="min-h-screen bg-[#FAF6F7] text-[#35262C]">{children}</div>;
+  }
+
+  // Prevent flashing restricted content before redirect completes
+  if (!authorized) {
+    return (
+      <div className="min-h-screen bg-[#FAF6F7] flex items-center justify-center text-xs text-[#8C707A]">
+        Verifying role permissions...
+      </div>
+    );
+  }
+
   const studentNav = [
     { href: "/", label: lang === "AM" ? "መነሻ እና መመሪያ" : "Support Hub & Triage" },
+    { href: "/student/sisterlink", label: lang === "AM" ? "SisterLink • የልምድ ልውውጥ" : "SisterLink Mentorship" },
+    { href: "/student/freshman-hub", label: lang === "AM" ? "የአዲስ ገቢ ተማሪዎች መመሪያ" : "Freshman Hub" },
+    { href: "/student/support-guide", label: lang === "AM" ? "የደህንነት እና ድጋፍ መመሪያ" : "Student Support Guide" },
     { href: "/student/academic-review", label: lang === "AM" ? "የውጤት ማጣሪያ ጥያቄ" : "Academic Review Request" },
     { href: "/student/safeguarding", label: lang === "AM" ? "ሚስጥራዊ ጥበቃ ሪፖርት" : "Confidential Safeguarding" },
     { href: "/student/track", label: lang === "AM" ? "የጉዳይ ክትትል" : "My Cases & Tracking" },
   ];
 
-  const adminNav = [
-    { href: "/admin", label: lang === "AM" ? "አጠቃላይ እይታ እና ኦዲት" : "Admin Overview & Audit" },
-    { href: "/admin/academic", label: lang === "AM" ? "የትምህርት ጉዳዮች" : "Academic Cases" },
-    { href: "/admin/safeguarding", label: lang === "AM" ? "ሚስጥራዊ የጥበቃ ጉዳዮች" : "Safeguarding Cases" },
+  const psychiatristNav = [
+    { href: "/admin/safeguarding", label: lang === "AM" ? "የስነ-ልቦና እና ጥበቃ ድጋፍ" : "Wellness & Safeguarding Care" },
+    { href: "/admin", label: lang === "AM" ? "አጠቃላይ እይታ እና ኦዲት" : "Directorate Overview" },
   ];
 
-  const navItems = role === "STUDENT" ? studentNav : adminNav;
+  const academicAdminNav = [
+    { href: "/admin", label: lang === "AM" ? "አጠቃላይ እይታ እና ኦዲት" : "Admin Overview & Audit" },
+    { href: "/admin/academic", label: lang === "AM" ? "የትምህርት ጉዳዮች" : "Academic Cases" },
+  ];
+
+  const safeguardingNav = [
+    { href: "/admin/safeguarding", label: lang === "AM" ? "ሚስጥራዊ የጥበቃ ጉዳዮች" : "Safeguarding Cases" },
+    { href: "/admin", label: lang === "AM" ? "አጠቃላይ እይታ እና ኦዲት" : "Directorate Overview & Audit" },
+  ];
+
+  const navItems =
+    role === "STUDENT"
+      ? studentNav
+      : role === "PSYCHIATRIST"
+      ? psychiatristNav
+      : role === "ACADEMIC_ADMIN"
+      ? academicAdminNav
+      : safeguardingNav;
+
+  const homeHref =
+    role === "STUDENT"
+      ? "/"
+      : role === "ACADEMIC_ADMIN"
+      ? "/admin"
+      : "/admin/safeguarding";
 
   return (
     <div className="min-h-screen flex bg-[#FAF6F7] text-[#35262C]">
@@ -83,18 +156,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="w-64 bg-[#FDFBFC] border-r border-[#EDE2E5] flex flex-col justify-between shrink-0">
         <div>
           <div className="p-6 border-b border-[#EDE2E5]">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-[#F3DFE5] text-[#8F4760] border border-[#E5C6D0] flex items-center justify-center font-semibold text-base">
-                እ
-              </div>
-              <div>
-                <div className="font-semibold text-base tracking-tight text-[#4A2C37]">
-                  EhitNet <span className="text-xs font-normal text-[#9D6377]">እህትNet</span>
-                </div>
-                <p className="text-[11px] text-[#8C707A]">
-                  {lang === "AM" ? "የሴት ተማሪዎች ጥበቃ መድረክ" : "Sisterhood & Student Support"}
-                </p>
-              </div>
+            <Link href={homeHref} className="block">
+              <EhitNetLogo className="w-10 h-10" showWordmark />
             </Link>
           </div>
 
@@ -104,6 +167,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 ? lang === "AM"
                   ? "የተማሪ አገልግሎቶች"
                   : "Student Sanctuary"
+                : role === "PSYCHIATRIST"
+                ? lang === "AM"
+                  ? "የስነ-ልቦና እና ጤና ክፍል"
+                  : "Counseling & Psychiatry"
                 : lang === "AM"
                 ? "የአስተዳደር ክፍል"
                 : "Directorate Workspace"}
@@ -129,11 +196,58 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <div className="p-4 pb-16 border-t border-[#EDE2E5] bg-[#F8F1F3]">
-          <p className="text-[11px] font-medium text-[#8F4760]">
-            {lang === "AM" ? "የገቡት በ" : "Signed in as"}
-          </p>
-          <p className="text-xs text-[#5E4750] mt-0.5 truncate">{userName}</p>
+        <div className="p-4 space-y-2.5">
+          <div className="rounded-2xl bg-[#FAF4F6] border border-[#EADCE0] p-3.5 flex items-center gap-3">
+            <div className="relative shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#EED8E0] text-[#7D3B52] flex items-center justify-center text-xs font-semibold">
+                {userName
+                  .replace("Dr. ", "")
+                  .replace("W/ro ", "")
+                  .split(" ")
+                  .slice(0, 2)
+                  .map((n) => n[0])
+                  .join("")}
+              </div>
+              <span
+                className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full ring-2 ring-[#FAF4F6] ${
+                  currentUser?.verification_status === "ID_SUBMITTED" ? "bg-amber-400" : "bg-emerald-500"
+                }`}
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-[#35262C] truncate">
+                {userName.split(" (")[0]}
+              </p>
+              <p className="text-[11px] text-[#8C707A] truncate">
+                {userName.includes("(") ? userName.split("(")[1].replace(")", "") : role}
+              </p>
+              {currentUser?.student_or_staff_id && (
+                <p className="text-[10px] text-[#9D6377] font-mono mt-0.5 truncate">
+                  {currentUser.student_or_staff_id} •{" "}
+                  {currentUser.verification_status === "ID_SUBMITTED" ? "ID Under Review" : "Verified"}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between px-1">
+            <Link
+              href="/login"
+              className="text-xs font-medium text-[#8F4760] hover:text-[#6D4C57] transition"
+            >
+              {lang === "AM" ? "መለያ ቀይር / ይመዝገቡ" : "Switch Role / Login →"}
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                logoutUser();
+                router.push("/login");
+              }}
+              className="text-[11px] text-[#8C707A] hover:text-[#35262C] transition"
+            >
+              Sign out
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -141,30 +255,33 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
         <header className="h-16 bg-[#FDFBFC]/90 backdrop-blur-xs border-b border-[#EDE2E5] px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="text-xs text-[#8C707A]">View as:</span>
-            <div className="inline-flex rounded-full bg-[#F5ECEF] p-1 border border-[#EADCE0]">
-              {(["STUDENT", "ACADEMIC_ADMIN", "SAFEGUARDING_OFFICER"] as DemoRole[]).map((r) => (
-                <button
-                  key={r}
-                  onClick={() => handleRoleSwitch(r)}
-                  className={`px-3.5 py-1 rounded-full text-xs font-medium transition ${
-                    role === r
-                      ? "bg-[#A85772] !text-white"
-                      : "text-[#6B535C] hover:text-[#4A2C37]"
-                  }`}
-                >
-                  {r === "STUDENT"
-                    ? "Student"
-                    : r === "ACADEMIC_ADMIN"
-                    ? "Academic Admin"
-                    : "Safeguarding Officer"}
-                </button>
-              ))}
-            </div>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5ECEF] border border-[#EADCE0] text-xs font-medium text-[#6D4C57]">
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  currentUser?.verification_status === "ID_SUBMITTED"
+                    ? "bg-amber-400"
+                    : "bg-emerald-500"
+                }`}
+              />
+              {role === "STUDENT"
+                ? "Student Sanctuary"
+                : role === "PSYCHIATRIST"
+                ? "Psychiatrist & Wellness"
+                : role === "ACADEMIC_ADMIN"
+                ? "Academic Admin"
+                : "Safeguarding Directorate"}
+            </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              href="/login"
+              className="px-3 py-1 rounded-full bg-[#F7EBF0] text-[#7D3B52] border border-[#E5C6D0] text-xs font-medium hover:bg-[#EED8E0] transition"
+            >
+              {lang === "AM" ? "መግቢያ" : "Login / ID Portal"}
+            </Link>
+
             <div className="inline-flex rounded-full bg-[#F5ECEF] p-0.5 border border-[#EADCE0]">
               <button
                 onClick={() => setLang("EN")}

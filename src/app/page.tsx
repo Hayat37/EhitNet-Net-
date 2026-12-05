@@ -35,7 +35,9 @@ export default function HomePage() {
               {lang === "AM" ? "የትኛውን መምረጥ እንዳለብዎት እርግጠኛ አይደሉም?" : "Not sure which path to choose?"}
             </h2>
             <p className="text-xs text-[#6B535C] mt-0.5">
-              Did a lecturer or staff member link your grade to a personal favor, private meeting, or inappropriate request?
+              {lang === "AM"
+                ? "መምህሩ ወይም ሰራተኛው ውጤትዎን ከግል ጥቅም፣ ከብቻ ስብሰባ ወይም ከተገቢ ያልሆነ ጥያቄ ጋር አያይዘውታል?"
+                : "Did a lecturer or staff member link your grade to a personal favor, private meeting, or inappropriate request?"}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -47,7 +49,7 @@ export default function HomePage() {
                   : "bg-white text-[#5E4750] border-[#E3D3D8] hover:bg-[#FDFBFC]"
               }`}
             >
-              No — Purely a grade issue
+              {lang === "AM" ? "አይ — የውጤት/የፈተና ጉዳይ ብቻ ነው" : "No — Purely a grade issue"}
             </button>
             <button
               onClick={() => setTriageAnswer("PRESSURE")}
@@ -57,7 +59,7 @@ export default function HomePage() {
                   : "bg-white text-[#5E4750] border-[#E3D3D8] hover:bg-[#FDFBFC]"
               }`}
             >
-              Yes — Pressure or harassment
+              {lang === "AM" ? "አዎ — ጫና ወይም ትንኮሳ አለበት" : "Yes — Pressure or harassment"}
             </button>
           </div>
         </div>
@@ -65,10 +67,14 @@ export default function HomePage() {
         {triageAnswer === "GRADE_ONLY" && (
           <div className="p-3.5 bg-white rounded-xl border border-[#EADCE0] flex items-center justify-between text-xs">
             <span className="text-[#35262C]">
-              Recommended: <strong>Academic Review Track</strong> — reviewed by Academic Affairs within 7 days.
+              {lang === "AM" ? (
+                <>የሚመከር፡ <strong>የትምህርት ውጤት ማጣሪያ</strong> — በ7 ቀናት ውስጥ ምላሽ ያገኛል።</>
+              ) : (
+                <>Recommended: <strong>Academic Review Track</strong> — reviewed by Academic Affairs within 7 days.</>
+              )}
             </span>
             <Link href="/student/academic-review" className="font-semibold text-[#8F4760] hover:underline">
-              Continue →
+              {lang === "AM" ? "ቀጥል →" : "Continue →"}
             </Link>
           </div>
         )}
@@ -76,10 +82,14 @@ export default function HomePage() {
         {triageAnswer === "PRESSURE" && (
           <div className="p-3.5 bg-white rounded-xl border border-[#EADCE0] flex items-center justify-between text-xs">
             <span className="text-[#35262C]">
-              Recommended: <strong>Confidential Safeguarding Track</strong> — bypasses the lecturer & department completely.
+              {lang === "AM" ? (
+                <>የሚመከር፡ <strong>ሚስጥራዊ የጥበቃ ሪፖርት</strong> — መምህሩን እና ትምህርት ክፍሉን ሳያልፍ በቀጥታ ለጥበቃ ቢሮ ይደርሳል።</>
+              ) : (
+                <>Recommended: <strong>Confidential Safeguarding Track</strong> — bypasses the lecturer & department completely.</>
+              )}
             </span>
             <Link href="/student/safeguarding" className="font-semibold text-[#8F4760] hover:underline">
-              Open Safeguarding Form →
+              {lang === "AM" ? "ሚስጥራዊ ቅጹን ክፈት →" : "Open Safeguarding Form →"}
             </Link>
           </div>
         )}
@@ -91,20 +101,26 @@ export default function HomePage() {
           <div>
             <div className="flex items-center justify-between mb-3">
               <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F7EBF0] text-[#8F4760]">
-                Academic Review Track
+                {lang === "AM" ? "የትምህርት ውጤት ክፍል" : "Academic Review Track"}
               </span>
-              <span className="text-xs text-[#8C707A]">7-Day SLA</span>
+              <span className="text-xs text-[#8C707A]">
+                {lang === "AM" ? "የ7 ቀን ገደብ" : "7-Day SLA"}
+              </span>
             </div>
-            <h2 className="text-lg font-semibold text-[#35262C]">Grade Disputes & Re-Grade Requests</h2>
+            <h2 className="text-lg font-semibold text-[#35262C]">
+              {lang === "AM" ? "የውጤት ቅሬታ እና ዳግም እርማት" : "Grade Disputes & Re-Grade Requests"}
+            </h2>
             <p className="text-sm text-[#6B535C] mt-2 leading-relaxed">
-              Report missing exam or lab grades, calculation errors, or request an independent second-marker review with clear response deadlines.
+              {lang === "AM"
+                ? "የጠፉ የፈተና ወይም የላብራቶሪ ውጤቶችን፣ የስሌት ስህተቶችን ወይም ገለልተኛ ዳግም እርማት ጥያቄዎችን በተወሰነ የጊዜ ገደብ ያቅርቡ።"
+                : "Report missing exam or lab grades, calculation errors, or request an independent second-marker review with clear response deadlines."}
             </p>
           </div>
           <Link
             href="/student/academic-review"
             className="mt-6 inline-block text-center bg-[#A85772] !text-white text-sm font-medium py-2.5 px-4 rounded-xl hover:bg-[#914660] transition"
           >
-            Start Academic Review Request
+            {lang === "AM" ? "የውጤት ማጣሪያ ጥያቄ ጀምር" : "Start Academic Review Request"}
           </Link>
         </div>
 
@@ -112,20 +128,26 @@ export default function HomePage() {
           <div>
             <div className="flex items-center justify-between mb-3">
               <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F6ECE6] text-[#855A44]">
-                Confidential Safeguarding Track
+                {lang === "AM" ? "ሚስጥራዊ የጥበቃ ክፍል" : "Confidential Safeguarding Track"}
               </span>
-              <span className="text-xs text-[#8C707A]">Restricted Access</span>
+              <span className="text-xs text-[#8C707A]">
+                {lang === "AM" ? "ጥብቅ ሚስጥር" : "Restricted Access"}
+              </span>
             </div>
-            <h2 className="text-lg font-semibold text-[#35262C]">Harassment & Inappropriate Pressure</h2>
+            <h2 className="text-lg font-semibold text-[#35262C]">
+              {lang === "AM" ? "ትንኮሳ እና ተገቢ ያልሆነ ጫና" : "Harassment & Inappropriate Pressure"}
+            </h2>
             <p className="text-sm text-[#6B535C] mt-2 leading-relaxed">
-              Privately report inappropriate academic pressure, coercion, or campus harassment. Routed exclusively to trained Safeguarding Officers.
+              {lang === "AM"
+                ? "ተገቢ ያልሆነ የውጤት ጫና፣ ማስገደድ ወይም የግቢ ትንኮሳን በሚስጥር ሪፖርት ያድርጉ። ለሰለጠኑ የጥበቃ ባለሙያዎች ብቻ ይደርሳል።"
+                : "Privately report inappropriate academic pressure, coercion, or campus harassment. Routed exclusively to trained Safeguarding Officers."}
             </p>
           </div>
           <Link
             href="/student/safeguarding"
             className="mt-6 inline-block text-center bg-[#6D4C57] !text-white text-sm font-medium py-2.5 px-4 rounded-xl hover:bg-[#593C46] transition"
           >
-            Open Confidential Safeguarding Form
+            {lang === "AM" ? "ሚስጥራዊ የጥበቃ ቅጽ ክፈት" : "Open Confidential Safeguarding Form"}
           </Link>
         </div>
       </div>
@@ -133,18 +155,22 @@ export default function HomePage() {
       {/* Bottom Case Tracker Bar */}
       <div className="bg-white border border-[#EDE2E5] rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h3 className="font-semibold text-[#4A2C37] text-sm">Already have a Case Tracking Code?</h3>
+          <h3 className="font-semibold text-[#4A2C37] text-sm">
+            {lang === "AM" ? "የጉዳይ መከታተያ ኮድ አለዎት?" : "Already have a Case Tracking Code?"}
+          </h3>
           <p className="text-xs text-[#6B535C] mt-0.5">
-            Check live review progress and SLA countdown (try{" "}
-            <code className="bg-[#F8F0F3] text-[#8F4760] px-1.5 py-0.5 rounded">EHT-2026-1042</code> or{" "}
-            <code className="bg-[#F8F0F3] text-[#8F4760] px-1.5 py-0.5 rounded">EHT-2026-9012</code>).
+            {lang === "AM" ? (
+              <>የጉዳይዎን ሂደት በቀጥታ ይመልከቱ (ለምሳሌ <code className="bg-[#F8F0F3] text-[#8F4760] px-1.5 py-0.5 rounded">EHT-2026-1042</code> ወይም <code className="bg-[#F8F0F3] text-[#8F4760] px-1.5 py-0.5 rounded">EHT-2026-9012</code>)።</>
+            ) : (
+              <>Check live review progress and SLA countdown (try <code className="bg-[#F8F0F3] text-[#8F4760] px-1.5 py-0.5 rounded">EHT-2026-1042</code> or <code className="bg-[#F8F0F3] text-[#8F4760] px-1.5 py-0.5 rounded">EHT-2026-9012</code>).</>
+            )}
           </p>
         </div>
         <Link
           href="/student/track"
           className="px-4 py-2 bg-[#F7EBF0] text-[#7D3B52] rounded-xl text-sm font-medium hover:bg-[#EED9E2] transition"
         >
-          Track a Case
+          {lang === "AM" ? "ጉዳይ ይከታተሉ" : "Track a Case"}
         </Link>
       </div>
     </div>
