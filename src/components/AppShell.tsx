@@ -119,10 +119,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  // Member 3 Psychological Support Dashboard uses its own standalone shell
-  if (pathname.startsWith("/professional/dashboard")) {
-    return <>{children}</>;
-  }
+
 
   const studentNav = [
     { href: "/", label: lang === "AM" ? "መነሻ እና መመሪያ" : "Support Hub & Triage" },
@@ -135,8 +132,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   ];
 
   const psychiatristNav = [
-    { href: "/admin/safeguarding", label: lang === "AM" ? "የስነ-ልቦና እና ጥበቃ ድጋፍ" : "Wellness & Safeguarding Care" },
-    { href: "/admin", label: lang === "AM" ? "አጠቃላይ እይታ እና ኦዲት" : "Directorate Overview" },
+    { href: "/professional/dashboard", label: lang === "AM" ? "የስነ-ልቦና ድጋፍ ማዕከል" : "Counseling Overview" },
+    { href: "/professional/dashboard#requests", label: lang === "AM" ? "የምክር ጥያቄዎች" : "Counseling Requests" },
+    { href: "/professional/dashboard#appointments", label: lang === "AM" ? "ቀጠሮዎች" : "Appointments & Schedule" },
   ];
 
   const academicAdminNav = [

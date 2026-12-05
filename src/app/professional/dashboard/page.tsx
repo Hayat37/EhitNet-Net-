@@ -1,59 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import React from "react";
 import { useRole } from "@/context/RoleContext";
-import EhitNetLogo from "@/components/EhitNetLogo";
 import BackendStatus from "./backend-status";
-import "./dashboard.css";
 
-const navigation: {
-  icon: string;
-  label: string;
-  href?: string;
-  active?: boolean;
-}[] = [
-  { icon: "⌂", label: "Overview", href: "#overview", active: true },
-  { icon: "♡", label: "Counseling Requests", href: "#requests" },
-  { icon: "▦", label: "Appointments", href: "#appointments" },
-  { icon: "✉", label: "Student Conversations" },
-  { icon: "◷", label: "Sessions" },
-  { icon: "▤", label: "Private Clinical Notes" },
-  { icon: "↻", label: "Follow-ups" },
-  { icon: "◷", label: "Availability" },
-];
-
-const statistics = [
-  {
-    label: "New Requests",
-    value: "08",
-    note: "Awaiting your response",
-    icon: "♡",
-    color: "pink",
-  },
-  {
-    label: "Today's Sessions",
-    value: "04",
-    note: "Scheduled for today",
-    icon: "▦",
-    color: "teal",
-  },
-  {
-    label: "Upcoming Appointments",
-    value: "12",
-    note: "Across the next 7 days",
-    icon: "◷",
-    color: "purple",
-  },
-  {
-    label: "Pending Follow-ups",
-    value: "05",
-    note: "Students to check in with",
-    icon: "↻",
-    color: "orange",
-  },
+const stats = [
+  { label: "New Requests", value: "08", note: "Awaiting your response" },
+  { label: "Today's Sessions", value: "04", note: "Scheduled for today" },
+  { label: "Upcoming Appointments", value: "12", note: "Across the next 7 days" },
+  { label: "Pending Follow-ups", value: "05", note: "Students to check in with" },
 ];
 
 const appointments = [
@@ -81,285 +36,161 @@ const appointments = [
 ];
 
 const requests = [
-  {
-    initials: "ዳመ",
-    student: "ዳዊት መኮንን (Dawit Mekonnen)",
-    type: "Academic stress",
-    date: "Today",
-  },
-  {
-    initials: "ሰገ",
-    student: "ሰላም ገብረ (Selam Gebre)",
-    type: "Personal wellbeing",
-    date: "Yesterday",
-  },
-  {
-    initials: "ሀተ",
-    student: "ሀና ተስፋዬ (Hana Tesfaye)",
-    type: "Emotional support",
-    date: "Yesterday",
-  },
+  { initials: "ዳመ", student: "ዳዊት መኮንን (Dawit Mekonnen)", type: "Academic stress", date: "Today" },
+  { initials: "ሰገ", student: "ሰላም ገብረ (Selam Gebre)", type: "Personal wellbeing", date: "Yesterday" },
+  { initials: "ሀተ", student: "ሀና ተስፋዬ (Hana Tesfaye)", type: "Emotional support", date: "Yesterday" },
 ];
 
 export default function ProfessionalDashboardPage() {
-  const { currentUser, userName, logoutUser } = useRole();
-  const router = useRouter();
-  const [quickExit, setQuickExit] = useState(false);
+  const { currentUser } = useRole();
+  const doctorName = currentUser?.full_name || "Dr. Hana Bekele";
 
-  const displayName = currentUser?.full_name || "Dr. Hana Bekele";
-  const displayTitle = currentUser?.specialty_or_title || "Counseling & Psychiatry";
-  const displayId = currentUser?.student_or_staff_id || "MED-PSY-209";
-  const initials = displayName
-    .replace("Dr. ", "")
-    .split(" ")
-    .slice(0, 2)
-    .map((n) => n[0])
-    .join("") || "HB";
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setQuickExit(true);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  if (quickExit) {
-    return (
-      <div className="min-h-screen bg-stone-50 text-stone-800 p-8 font-sans">
-        <div className="max-w-4xl mx-auto bg-white border border-stone-200 rounded-xl p-6">
-          <div className="flex justify-between items-center border-b border-stone-200 pb-4 mb-6">
-            <div>
-              <h1 className="text-xl font-semibold text-stone-900">University Digital Library & OPAC</h1>
-              <p className="text-sm text-stone-500">Academic Journals, Course Reserves & Research Database</p>
-            </div>
-            <button
-              onClick={() => setQuickExit(false)}
-              className="text-xs text-stone-500 hover:text-stone-700 border border-stone-200 px-3 py-1.5 rounded-lg"
-            >
-              Return to Portal
-            </button>
+  return (
+    <div className="space-y-6">
+      {/* Header Banner */}
+      <div className="rounded-3xl bg-white border border-[#EADCE0] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <span className="px-3 py-1 rounded-full bg-[#F7EBF0] text-[#8F4760] text-xs font-medium">
+              Clinical Workspace • Confidential Counseling
+            </span>
+            <BackendStatus />
           </div>
-          <input
-            type="text"
-            placeholder="Search textbooks, IEEE papers, past exam archives..."
-            className="w-full border border-stone-300 rounded-lg px-4 py-2.5 text-sm"
-          />
+          <h1 className="text-2xl font-bold text-[#35262C]">
+            Good morning, {doctorName}
+          </h1>
+          <p className="text-sm text-[#6B535C] mt-1">
+            A little care can make a big difference. Academic disputes and safeguarding reports remain strictly isolated from clinical notes.
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-[#FAF4F6] border border-[#EADCE0] px-4 py-3 shrink-0">
+          <p className="text-xs font-semibold text-[#35262C]">Today&apos;s Overview</p>
+          <p className="text-[11px] text-[#8C707A] mt-0.5">Stay organized, one session at a time</p>
         </div>
       </div>
-    );
-  }
-  return (
-    <main className="psychological-dashboard" id="overview">
-      <aside className="sidebar">
-        <div className="brand">
-          <EhitNetLogo className="w-10 h-10" showWordmark />
-        </div>
 
-        <nav className="navigation" aria-label="Main navigation">
-          {navigation.map((item) => {
-            const content = (
-              <>
-                <span className="nav-icon">{item.icon}</span>
-                <span>{item.label}</span>
-                {item.label === "Counseling Requests" && (
-                  <span className="nav-count">{requests.length}</span>
-                )}
-              </>
-            );
-            const className = `nav-link ${item.active ? "active" : ""}`;
-
-            return item.href ? (
-              <a href={item.href} key={item.label} className={className}>
-                {content}
-              </a>
-            ) : (
-              <span
-                key={item.label}
-                className={`${className} unavailable`}
-                aria-disabled="true"
-                title="Not available in this prototype"
-              >
-                {content}
-              </span>
-            );
-          })}
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="privacy-card">
-            <span className="privacy-icon">♡</span>
-            <h3>A safe space matters.</h3>
-            <p>
-              Every conversation deserves care, respect, and confidentiality.
-            </p>
-          </div>
-
-          <div className="profile">
-            <div className="profile-avatar">DR</div>
-            <div className="profile-info">
-              <strong>Professional</strong>
-              <span>Counseling Unit</span>
-            </div>
-            <span className="profile-menu">•••</span>
-          </div>
-        </div>
-        <div style={{ marginTop: "auto", paddingTop: "16px", borderTop: "1px solid #EDE2E5" }}>
-          <Link
-            href="/login"
-            style={{
-              display: "block",
-              textAlign: "center",
-              padding: "9px 14px",
-              borderRadius: "9999px",
-              background: "#F7EBF0",
-              border: "1px solid #E5C6D0",
-              color: "#7D3B52",
-              fontSize: "12px",
-              fontWeight: 600,
-            }}
+      {/* 4 KPI Stat Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {stats.map((s) => (
+          <div
+            key={s.label}
+            className="rounded-3xl bg-white border border-[#EADCE0] p-5 space-y-1.5"
           >
-            Switch Role / Login →
-          </Link>
-        </div>
-      </aside>
-
-      <section className="main-content">
-        <header className="topbar">
-          <div className="breadcrumb">
-            Workspace <span>/</span> <strong>Overview</strong>
+            <p className="text-xs font-medium text-[#6B535C]">{s.label}</p>
+            <p className="text-3xl font-bold text-[#35262C]">{s.value}</p>
+            <p className="text-[11px] text-[#8C707A]">{s.note}</p>
           </div>
+        ))}
+      </div>
 
-          <div className="topbar-actions">
-            <span className="today-label">Clinical workspace</span>
-            <BackendStatus />
-            <button className="notification-button" aria-label="Notifications">
-              ♧
-              <span className="notification-dot" />
-            </button>
-            <div className="topbar-avatar">DR</div>
-          </div>
-        </header>
-
-        <div className="page-content">
-          <section className="welcome-section">
-            <div>
-              <p className="eyebrow">PROTOTYPE · FICTIONAL DEMO DATA</p>
-              <h1>Good morning, Professional <span>♡</span></h1>
-              <p className="welcome-description">
-                A little care can make a big difference. Here is your overview
-                for today.
-              </p>
-            </div>
-
-            <div className="date-card">
-              <span>◷</span>
+      {/* Appointments & Recent Requests Grid */}
+      <div className="grid lg:grid-cols-2 gap-5">
+        {/* Today's Appointments */}
+        <div
+          id="appointments"
+          className="rounded-3xl bg-white border border-[#EADCE0] p-6 flex flex-col justify-between gap-4"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-4">
               <div>
-                <strong>Today&apos;s overview</strong>
-                <small>Stay organized, one session at a time</small>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#8C707A]">
+                  Your Schedule
+                </p>
+                <h2 className="text-base font-bold text-[#35262C]">Today&apos;s appointments</h2>
               </div>
+              <span className="text-xs font-medium text-[#8F4760]">4 scheduled</span>
             </div>
-          </section>
 
-          <section className="stats-grid" aria-label="Dashboard statistics">
-            {statistics.map((stat) => (
-              <article className="stat-card" key={stat.label}>
-                <div className={`stat-icon ${stat.color}`}>{stat.icon}</div>
-                <p>{stat.label}</p>
-                <h2>{stat.value}</h2>
-                <span>{stat.note}</span>
-              </article>
-            ))}
-          </section>
-
-          <section className="content-grid">
-            <article className="panel appointments-panel">
-              <div className="panel-heading" id="appointments">
-                <div>
-                  <p className="eyebrow">YOUR SCHEDULE</p>
-                  <h2>Today&apos;s appointments</h2>
-                </div>
-                <a href="#">View schedule →</a>
-              </div>
-
-              <div className="appointment-list">
-                {appointments.map((appointment) => (
-                  <div className="appointment-row" key={appointment.student}>
-                    <div className="student-avatar">
-                      {appointment.initials}
+            <div className="divide-y divide-[#F1E7EA]">
+              {appointments.map((apt) => (
+                <div key={apt.student} className="py-3.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-2xl bg-[#F5E6EB] text-[#7D3B52] text-xs font-bold flex items-center justify-center shrink-0">
+                      {apt.initials}
                     </div>
-                    <div className="appointment-details">
-                      <strong>{appointment.student}</strong>
-                      <span>{appointment.type}</span>
-                    </div>
-                    <div className="appointment-time">
-                      <strong>{appointment.time}</strong>
-                      <span
-                        className={`status ${
-                          appointment.status === "Pending" ? "pending" : ""
-                        }`}
-                      >
-                        {appointment.status}
-                      </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#35262C] truncate">{apt.student}</p>
+                      <p className="text-xs text-[#8C707A]">{apt.type}</p>
                     </div>
                   </div>
-                ))}
-              </div>
-
-              <div className="panel-footer">
-                <span>Fictional demo appointments</span>
-                <a href="#">See all appointments →</a>
-              </div>
-            </article>
-
-            <article className="panel requests-panel" id="requests">
-              <div className="panel-heading">
-                <div>
-                  <p className="eyebrow">STUDENT SUPPORT · FICTIONAL DEMO DATA</p>
-                  <h2>Recent requests</h2>
-                </div>
-                <a href="#">View all →</a>
-              </div>
-
-              <div className="request-list">
-                {requests.map((request) => (
-                  <div className="request-row" key={request.student}>
-                    <div className="student-avatar soft">
-                      {request.initials}
-                    </div>
-                    <div className="request-details">
-                      <strong>{request.student}</strong>
-                      <span>{request.type}</span>
-                    </div>
-                    <small>{request.date}</small>
+                  <div className="text-right shrink-0">
+                    <p className="text-xs font-semibold text-[#35262C]">{apt.time}</p>
+                    <span
+                      className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                        apt.status === "Confirmed"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          : "bg-amber-50 text-amber-700 border border-amber-200"
+                      }`}
+                    >
+                      {apt.status}
+                    </span>
                   </div>
-                ))}
-              </div>
-
-              <a href="#" className="all-requests">
-                Manage counseling requests →
-              </a>
-            </article>
-          </section>
-
-          <section className="care-banner">
-            <div className="care-symbol">♡</div>
-            <div>
-              <h2>Care starts with listening.</h2>
-              <p>
-                Thank you for creating a supportive environment where students
-                can feel heard and respected.
-              </p>
+                </div>
+              ))}
             </div>
-            <span className="banner-decoration">✳</span>
-          </section>
+          </div>
 
-          <footer className="dashboard-footer">
-            <span>ehitNET · Psychological Support</span>
-            <span>Fictional demo only · no clinical notes are stored.</span>
-          </footer>
+          <p className="text-[11px] text-[#8C707A] pt-2 border-t border-[#F1E7EA]">
+            Protected clinical schedule • End-to-end confidential
+          </p>
         </div>
-      </section>
-    </main>
+
+        {/* Recent Requests */}
+        <div
+          id="requests"
+          className="rounded-3xl bg-white border border-[#EADCE0] p-6 flex flex-col justify-between gap-4"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#8C707A]">
+                  Student Support Queue
+                </p>
+                <h2 className="text-base font-bold text-[#35262C]">Recent requests</h2>
+              </div>
+              <span className="text-xs font-medium text-[#8F4760]">3 new</span>
+            </div>
+
+            <div className="divide-y divide-[#F1E7EA]">
+              {requests.map((req) => (
+                <div key={req.student + req.type} className="py-3.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-2xl bg-[#FAF2F5] border border-[#EADCE0] text-[#6D4C57] text-xs font-bold flex items-center justify-center shrink-0">
+                      {req.initials}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#35262C] truncate">{req.student}</p>
+                      <p className="text-xs text-[#8C707A]">{req.type}</p>
+                    </div>
+                  </div>
+                  <span className="text-xs text-[#8C707A] shrink-0">{req.date}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="w-full py-2.5 rounded-full bg-[#A85772] hover:bg-[#914660] !text-white text-xs font-semibold transition"
+          >
+            Manage counseling requests →
+          </button>
+        </div>
+      </div>
+
+      {/* Dusty-Rose Care Banner */}
+      <div className="rounded-3xl bg-[#FAF2F5] border border-[#E6CFD7] p-5 flex items-center gap-4">
+        <div className="w-10 h-10 rounded-2xl bg-[#F5E6EB] text-[#A85772] flex items-center justify-center text-base font-bold shrink-0">
+          ♡
+        </div>
+        <div>
+          <h3 className="text-sm font-bold text-[#35262C]">Care starts with listening.</h3>
+          <p className="text-xs text-[#6B535C] mt-0.5">
+            Thank you for creating a supportive environment where students can feel heard and respected.
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }
