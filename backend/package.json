@@ -4,18 +4,21 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "migrate": "node src/migrations/run.js",
     "seed": "node src/seed.js"
   },
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
-    "better-sqlite3": "^12.11.1",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
-    "express": "^5.3.0"
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
   },
-  "allowScripts": {
-    "better-sqlite3@12.11.1": true
-  }
+  "allowScripts": {}
 }

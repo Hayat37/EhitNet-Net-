@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS moderation_actions (
+  id SERIAL PRIMARY KEY,
+  moderator_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+  target_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  community_id INTEGER REFERENCES communities(id) ON DELETE SET NULL,
+  post_id INTEGER REFERENCES posts(id) ON DELETE SET NULL,
+  action_type VARCHAR(50) NOT NULL,
+  reason TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
