@@ -123,6 +123,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const studentNav = [
     { href: "/", label: lang === "AM" ? "መነሻ እና መመሪያ" : "Support Hub & Triage" },
+    { href: "/student/communities", label: lang === "AM" ? "የተማሪ ማህበረሰቦች" : "Communities & Discussions" },
+    { href: "/student/messages", label: lang === "AM" ? "ቀጥተኛ የድጋፍ መልእክት" : "Support Inbox" },
     { href: "/student/sisterlink", label: lang === "AM" ? "SisterLink • የልምድ ልውውጥ" : "SisterLink Mentorship" },
     { href: "/student/freshman-hub", label: lang === "AM" ? "የአዲስ ገቢ ተማሪዎች መመሪያ" : "Freshman Hub" },
     { href: "/student/support-guide", label: lang === "AM" ? "የደህንነት እና ድጋፍ መመሪያ" : "Student Support Guide" },
@@ -299,6 +301,18 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
+            {role === "STUDENT" && (
+              <Link
+                href="/student/messages"
+                title="3 unread updates"
+                className="relative px-3 py-1 rounded-full bg-[#FAF4F6] border border-[#EADCE0] text-xs font-medium text-[#6D4C57] hover:bg-[#F5E6EB] transition"
+              >
+                🔔 <span className="hidden sm:inline">Alerts</span>
+                <span className="ml-1 px-1.5 py-0.2 rounded-full bg-[#A85772] !text-white text-[10px] font-bold">
+                  3
+                </span>
+              </Link>
+            )}
             <Link
               href="/login"
               className="px-3 py-1 rounded-full bg-[#F7EBF0] text-[#7D3B52] border border-[#E5C6D0] text-xs font-medium hover:bg-[#EED8E0] transition"
