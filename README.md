@@ -1,5 +1,4 @@
-Sara, [05.12.2026 16:06]
-```
+
 # EhitNet (እህትNet)
 
 ### University Safety, Academic Accountability, Mentorship & Wellness Portal
@@ -127,7 +126,7 @@ The counseling workspace is designed to maintain separation between clinical inf
 
 ---
 
-Sara, [05.12.2026 16:06]
+
 ## 3. Role-Based Access Control
 
 EhitNet uses role-based access control to organize users and restrict access to appropriate system areas.
@@ -242,7 +241,6 @@ The backend exposes REST API endpoints for communication between the frontend an
 
 ### Authentication
 
-Sara, [05.12.2026 16:06]
 | Method | Endpoint             | Description         |
 | ------ | -------------------- | ------------------- |
 | POST   | /api/auth/register | Register a user     |
@@ -445,4 +443,3 @@ GitHub Repository:
 https://github.com/Hayat37/EhitNet-Net-
 
 
-```
