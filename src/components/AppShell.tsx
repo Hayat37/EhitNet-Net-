@@ -19,6 +19,11 @@ function isRouteAuthorized(pathname: string, role: DemoRole): boolean {
     return role === "SAFEGUARDING_OFFICER" || role === "PSYCHIATRIST";
   }
 
+  // SisterLink Senior Mentor Verification (A10)
+  if (pathname.startsWith("/admin/mentors")) {
+    return role === "ACADEMIC_ADMIN" || role === "SAFEGUARDING_OFFICER";
+  }
+
   // Academic grade dispute queue
   if (pathname.startsWith("/admin/academic")) {
     return role === "ACADEMIC_ADMIN";
@@ -127,10 +132,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const academicAdminNav = [
     { href: "/admin", label: lang === "AM" ? "አጠቃላይ እይታ እና ኦዲት" : "Admin Overview & Audit" },
     { href: "/admin/academic", label: lang === "AM" ? "የትምህርት ጉዳዮች" : "Academic Cases" },
+    { href: "/admin/mentors", label: lang === "AM" ? "የአማካሪዎች ማረጋገጫ" : "SisterLink Mentors" },
   ];
 
   const safeguardingNav = [
     { href: "/admin/safeguarding", label: lang === "AM" ? "ሚስጥራዊ የጥበቃ ጉዳዮች" : "Safeguarding Cases" },
+    { href: "/admin/mentors", label: lang === "AM" ? "የአማካሪዎች ማረጋገጫ" : "SisterLink Mentors" },
     { href: "/admin", label: lang === "AM" ? "አጠቃላይ እይታ እና ኦዲት" : "Directorate Overview & Audit" },
   ];
 
