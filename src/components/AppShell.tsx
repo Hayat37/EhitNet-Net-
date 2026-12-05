@@ -168,7 +168,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex bg-[#FAF6F7] text-[#35262C]">
       {/* Soft Dusty-Rose Sidebar */}
-      <aside className="w-64 bg-[#FDFBFC] border-r border-[#EDE2E5] flex flex-col justify-between shrink-0">
+      <aside className="w-64 h-screen sticky top-0 overflow-y-auto bg-[#FDFBFC] border-r border-[#EDE2E5] flex flex-col justify-between shrink-0 z-20">
         <div>
           <div className="p-6 border-b border-[#EDE2E5]">
             <Link href={homeHref} className="block">
@@ -278,7 +278,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="h-16 bg-[#FDFBFC]/90 backdrop-blur-xs border-b border-[#EDE2E5] px-6 flex items-center justify-between gap-4">
+        <header className="h-16 sticky top-0 z-30 bg-[#FDFBFC]/95 backdrop-blur-xs border-b border-[#EDE2E5] px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5ECEF] border border-[#EADCE0] text-xs font-medium text-[#6D4C57]">
               <span
