@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import EhitNetLogo from "@/components/EhitNetLogo";
 import BackendStatus from "./backend-status";
 import "./dashboard.css";
 
@@ -99,21 +103,8 @@ export default function PsychologicalSupportDashboard() {
     <main className="psychological-dashboard" id="overview">
       <aside className="sidebar">
         <div className="brand">
-          <Image
-            className="brand-logo"
-            src="/ehitnet-logo.png"
-            alt="EhitNet logo"
-            width={56}
-            height={56}
-            priority
-          />
-          <div>
-            <h2>ehitNET</h2>
-            <span>STUDENT SUPPORT</span>
-          </div>
+          <EhitNetLogo className="w-10 h-10" showWordmark />
         </div>
-
-        <div className="sidebar-label">WORKSPACE</div>
 
         <nav className="navigation" aria-label="Main navigation">
           {navigation.map((item) => {
@@ -162,6 +153,24 @@ export default function PsychologicalSupportDashboard() {
             </div>
             <span className="profile-menu">•••</span>
           </div>
+        </div>
+        <div style={{ marginTop: "auto", paddingTop: "16px", borderTop: "1px solid #EDE2E5" }}>
+          <Link
+            href="/login"
+            style={{
+              display: "block",
+              textAlign: "center",
+              padding: "9px 14px",
+              borderRadius: "9999px",
+              background: "#F7EBF0",
+              border: "1px solid #E5C6D0",
+              color: "#7D3B52",
+              fontSize: "12px",
+              fontWeight: 600,
+            }}
+          >
+            Switch Role / Login →
+          </Link>
         </div>
       </aside>
 

@@ -1,13 +1,13 @@
 .psychological-dashboard {
---background: #FFF9EC;
-  --foreground: #493844;
-  --primary: #F8C8DC;
-  --secondary: #E9A9C5;
-  --teal: #B9DDD5;
-  --deep-teal: #315E59;
+--background: #FAF6F7;
+  --foreground: #35262C;
+  --primary: #F5E6EB;
+  --secondary: #A85772;
+  --teal: #EED8E0;
+  --deep-teal: #6D4C57;
   --surface: #FFFFFF;
-  --muted: #897C83;
-  --border: #F0E5E8;
+  --muted: #8C707A;
+  --border: #EADCE0;
   display: flex;
   min-height: 100vh;
   background: var(--background);
@@ -29,7 +29,7 @@
   display: flex;
   flex-direction: column;
   padding: 30px 19px 20px;
-  background: #FFFCF8;
+  background: #FDFBFC;
   border-right: 1px solid var(--border);
 }
 .psychological-dashboard .brand {
@@ -183,7 +183,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 42px;
-  background: #FFFCF8;
+  background: #FDFBFC;
   border-bottom: 1px solid var(--border);
 }
 .psychological-dashboard .breadcrumb {
