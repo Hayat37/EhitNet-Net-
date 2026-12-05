@@ -12,6 +12,14 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/cases", casesRoutes);
 
+app.get("/api/psychological-support/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    service: "psychological-support",
+    mode: "demo"
+  });
+});
+
 // Test route
 app.get("/", (req, res) => {
   res.json({

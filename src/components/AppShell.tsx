@@ -62,6 +62,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     );
   }
 
+  if (pathname === "/professional/dashboard") {
+    return children;
+  }
+
   const studentNav = [
     { href: "/", label: lang === "AM" ? "መነሻ እና መመሪያ" : "Support Hub & Triage" },
     { href: "/student/academic-review", label: lang === "AM" ? "የውጤት ማጣሪያ ጥያቄ" : "Academic Review Request" },
