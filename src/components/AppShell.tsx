@@ -129,11 +129,29 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <div className="p-4 pb-16 border-t border-[#EDE2E5] bg-[#F8F1F3]">
-          <p className="text-[11px] font-medium text-[#8F4760]">
-            {lang === "AM" ? "የገቡት በ" : "Signed in as"}
-          </p>
-          <p className="text-xs text-[#5E4750] mt-0.5 truncate">{userName}</p>
+        <div className="p-4">
+          <div className="rounded-2xl bg-[#FAF4F6] border border-[#EADCE0] p-3.5 flex items-center gap-3">
+            <div className="relative shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#EED8E0] text-[#7D3B52] flex items-center justify-center text-xs font-semibold">
+                {userName
+                  .replace("Dr. ", "")
+                  .replace("W/ro ", "")
+                  .split(" ")
+                  .slice(0, 2)
+                  .map((n) => n[0])
+                  .join("")}
+              </div>
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#FAF4F6]" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-[#35262C] truncate">
+                {userName.split(" (")[0]}
+              </p>
+              <p className="text-[11px] text-[#8C707A] truncate">
+                {userName.includes("(") ? userName.split("(")[1].replace(")", "") : role}
+              </p>
+            </div>
+          </div>
         </div>
       </aside>
 
