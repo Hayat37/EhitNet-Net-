@@ -18,6 +18,14 @@ app.use("/api/cases", casesRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/sisterlink", member4Routes);
 
+app.get("/api/psychological-support/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    service: "psychological-support",
+    mode: "demo"
+  });
+});
+
 // Test route
 app.get("/", (req, res) => {
   res.json({

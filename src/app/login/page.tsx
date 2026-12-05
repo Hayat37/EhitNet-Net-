@@ -122,6 +122,7 @@ export default function LoginPage() {
 
   const routeAfterAuth = (userRole: DemoRole) => {
     if (userRole === "STUDENT") router.push("/");
+    else if (userRole === "PSYCHIATRIST") router.push("/professional/dashboard");
     else if (userRole === "ACADEMIC_ADMIN") router.push("/admin");
     else router.push("/admin/safeguarding");
   };

@@ -14,9 +14,14 @@ function isRouteAuthorized(pathname: string, role: DemoRole): boolean {
     return role === "STUDENT";
   }
 
-  // Confidential Safeguarding & Psychiatrist Wellness route
+  // Psychiatrist / Psychological Support Professional standalone workspace (Member 3)
+  if (pathname.startsWith("/professional")) {
+    return role === "PSYCHIATRIST";
+  }
+
+  // Confidential Safeguarding route (strictly isolated from Academic Admin & Psychiatrist)
   if (pathname.startsWith("/admin/safeguarding")) {
-    return role === "SAFEGUARDING_OFFICER" || role === "PSYCHIATRIST";
+    return role === "SAFEGUARDING_OFFICER";
   }
 
   // SisterLink Senior Mentor Verification (A10)
@@ -112,6 +117,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         Verifying role permissions...
       </div>
     );
+  }
+
+  // Member 3 Psychological Support Dashboard uses its own standalone shell
+  if (pathname.startsWith("/professional/dashboard")) {
+    return <>{children}</>;
   }
 
   const studentNav = [
