@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Backend dependencies
+**/node_modules
+
+# Allow backend setup template
+!backend/.env.example
