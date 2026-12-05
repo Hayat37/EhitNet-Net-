@@ -1,4 +1,5 @@
 "use client";
+import EhitNetLogo from "@/components/EhitNetLogo";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -84,9 +85,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div>
           <div className="p-6 border-b border-[#EDE2E5]">
             <Link href="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-[#F3DFE5] text-[#8F4760] border border-[#E5C6D0] flex items-center justify-center font-semibold text-base">
-                እ
-              </div>
+              <EhitNetLogo className="w-10 h-10" />
               <div>
                 <div className="font-semibold text-base tracking-tight text-[#4A2C37]">
                   EhitNet <span className="text-xs font-normal text-[#9D6377]">እህትNet</span>
